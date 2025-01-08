@@ -32,6 +32,16 @@ function App() {
 
     return (
         <div className="wedding-site">
+            <motion.div
+                className="beta-banner"
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+            >
+                This site is currently under active development. Features may
+                break and components may change.
+            </motion.div>
+
             <motion.header
                 className="hero-section"
                 initial={{ opacity: 0 }}

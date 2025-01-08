@@ -4,6 +4,30 @@
   box-sizing: border-box;
 }
 
+.beta-banner {
+  position: fixed;
+  top: 10px;
+  left: 0;
+  right: 0;
+  margin-left: auto;
+  margin-right: auto;
+  width: 50%;
+  background-color: rgba(188, 86, 86, 0.8);
+  color: white;
+  text-align: center;
+  padding: 8px 16px;
+  z-index: 1000;
+  font-size: 0.9rem;
+  border-radius: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Adjust the hero-section to account for the banner */
+.hero-section {
+  padding-top: 60px;
+}
+
+
 .wedding-site {
   width: 100%;
   overflow-x: hidden;
