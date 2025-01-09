@@ -19,14 +19,8 @@
   z-index: 1000;
   font-size: 0.9rem;
   border-radius: 20px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); */
 }
-
-/* Adjust the hero-section to account for the banner */
-.hero-section {
-  padding-top: 60px;
-}
-
 
 .wedding-site {
   width: 100%;
@@ -35,7 +29,7 @@
 
 .hero-section,
 .photo-section {
-  height: 100vh;
+  min-height: 100vh;
   width: 100%;
   position: relative;
   display: flex;
@@ -43,11 +37,47 @@
   justify-content: center;
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   background-attachment: fixed;
+}
+
+/* Mobile only */
+@media screen and (max-width: 768px) {
+
+  .hero-section {
+    min-height: 90vh;
+    background-attachment: scroll;
+  }
+
+  .photo-section {
+    min-height: 100vh;
+    background-attachment: scroll;
+  }
+
+  .beta-banner {
+    width: 90%;
+  }
+
+  .overlay-text {
+    max-width: 85%;
+  }
+
+  .site-footer {
+    padding: 1.5rem 0;
+  }
+
+  .site-footer p {
+    font-size: 0.8rem;
+  }
+
+  .aws-logo {
+    height: 1rem;
+  }
 }
 
 .hero-section {
   background-image: url('/images/hero.jpg');
+  padding-top: 60px;
 }
 
 .ceremony {
@@ -67,18 +97,6 @@
   padding: 2rem 4rem;
   border-radius: 8px;
   text-align: center;
-  animation: fadeIn 1s ease-in;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .overlay-text h1 {
@@ -155,9 +173,26 @@
   border-radius: 4px;
   font-size: 1.1rem;
   cursor: pointer;
-  transition: background-color 0.3s ease;
 }
 
 .submit-btn:hover {
   background-color: #357abd;
+}
+
+.site-footer {
+  background-color: #8fd1e1db;
+  padding: 0.1rem 0;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0.5rem 0;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.aws-logo {
+  height: 1.2rem;
+  vertical-align: middle;
+  margin: 0 0.3rem;
 }

@@ -19,14 +19,14 @@ function App() {
 
     // Animation variants for sections
     const sectionVariants = {
-        hidden: { opacity: 0, y: 50 },
+        // hidden: { opacity: 0, y: 0 },
         visible: {
             opacity: 1,
             y: 0,
-            transition: {
-                duration: 0.6,
-                ease: "easeOut",
-            },
+            // transition: {
+            //     duration: 0.6,
+            //     ease: "easeOut",
+            // },
         },
     };
 
@@ -44,9 +44,9 @@ function App() {
 
             <motion.header
                 className="hero-section"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1 }}
+            // initial={{ opacity: 0 }}
+            // animate={{ opacity: 1 }}
+            // transition={{ duration: 1 }}
             >
                 <div className="overlay-text">
                     <motion.h1
@@ -77,9 +77,10 @@ function App() {
             <motion.section
                 className="photo-section ceremony"
                 variants={sectionVariants}
-                initial="hidden"
+                initial="visible"
                 whileInView="visible"
-                viewport={{ once: true, amount: 0.3 }}
+                animate="visible"
+            // viewport={{ once: false, amount: 0 }}
             >
                 <div className="overlay-text">
                     <h2>The Ceremony</h2>
@@ -90,9 +91,10 @@ function App() {
             <motion.section
                 className="photo-section reception"
                 variants={sectionVariants}
-                initial="hidden"
+                initial="visible"
                 whileInView="visible"
-                viewport={{ once: true, amount: 0.3 }}
+                animate="visible"
+            // viewport={{ once: true, amount: 0.3 }}
             >
                 <div className="overlay-text">
                     <h2>The Reception</h2>
@@ -103,9 +105,10 @@ function App() {
             <motion.section
                 className="photo-section memories"
                 variants={sectionVariants}
-                initial="hidden"
+                initial="visible"
                 whileInView="visible"
-                viewport={{ once: true, amount: 0.3 }}
+                animate="visible"
+            // viewport={{ once: true, amount: 0.3 }}
             >
                 <div className="overlay-text">
                     <h2>Our Story</h2>
@@ -207,6 +210,14 @@ function App() {
                     </button>
                 </form>
             </motion.section>
+            <motion.div className="site-footer"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+            >
+                <p>Built with ❤️ by Tim · Powered by AWS</p>
+            </motion.div>
         </div>
     );
 }
