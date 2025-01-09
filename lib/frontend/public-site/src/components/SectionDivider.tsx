@@ -1,5 +1,6 @@
 import { motion, useScroll } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import './SectionDivider.css'; // Create this CSS file
 
 type DividerStyle = "half-waves" | "waves";
 
@@ -8,9 +9,9 @@ interface SectionDividerProps {
     color?: string;
 }
 
-const SectionDivider: React.FC<SectionDividerProps> = ({ 
-    style = "waves", 
-    color = "#4a5d5a" 
+const SectionDivider: React.FC<SectionDividerProps> = ({
+    style = "waves",
+    color = "#4a5d5a"
 }) => {
     const ref = useRef(null);
     const dividerRef = useRef<HTMLDivElement>(null);
@@ -39,16 +40,16 @@ const SectionDivider: React.FC<SectionDividerProps> = ({
             const deltaTime = currentTime - lastTime;
             const baseSpeed = 0.3;
             const scrollSpeed = 1.2;
-            
+
             setPosition(prev => {
-                const speed = scrollY.getVelocity() !== 0 
+                const speed = scrollY.getVelocity() !== 0
                     ? (baseSpeed + scrollSpeed) * (deltaTime / 16.666)
                     : baseSpeed * (deltaTime / 16.666);
-                
+
                 // Calculate new position and create seamless loop using modulo
                 let newPosition = scrollDirection === 'down' ? prev + speed : prev - speed;
                 newPosition = newPosition % -PATTERN_WIDTH;
-                
+
                 return newPosition;
             });
 
@@ -64,26 +65,27 @@ const SectionDivider: React.FC<SectionDividerProps> = ({
     }, [scrollDirection, scrollY]);
 
     const renderDivider = () => {
-        switch(style) {
+        switch (style) {
             case "half-waves":
                 return (
-                    <div className="-mt-2 overflow-hidden">
-                        <motion.div 
+                    <div className="divider-container half-waves">
+                        <motion.div
                             ref={dividerRef}
-                            className="w-[150%] -ml-[25%]"
-                            style={{ 
+                            className="divider-motion"
+                            style={{
                                 x: position,
                                 willChange: 'transform'
                             }}
                         >
-                            <div 
-                                className="w-full bg-accentGreen"
+                            <div
+                                className="wave-element"
                                 style={{
                                     height: "32px",
                                     maskImage: "url(\"data:image/svg+xml,%3Csvg width='100' height='32' viewBox='0 0 100 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 32 Q 25 0, 50 32 T 100 32 L 100 0 L 0 0' fill='black'/%3E%3C/svg%3E\")",
                                     maskSize: "50px 100%",
                                     maskRepeat: "repeat-x",
-                                    willChange: 'transform'
+                                    willChange: 'transform',
+                                    backgroundColor: color
                                 }}
                             />
                         </motion.div>
@@ -92,34 +94,36 @@ const SectionDivider: React.FC<SectionDividerProps> = ({
 
             case "waves":
                 return (
-                    <div className="py-8 overflow-hidden">
-                        <motion.div 
+                    <div className="divider-container waves">
+                        <motion.div
                             ref={dividerRef}
-                            className="w-[150%] -ml-[25%]"
-                            style={{ 
+                            className="divider-motion"
+                            style={{
                                 x: position,
                                 willChange: 'transform'
                             }}
                         >
-                            <div 
-                                className="w-full bg-accentGreen"
+                            <div
+                                className="wave-element"
                                 style={{
                                     height: "32px",
                                     maskImage: "url(\"data:image/svg+xml,%3Csvg width='100' height='32' viewBox='0 0 100 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0 Q 25 32, 50 0 T 100 0 L 100 32 L 0 32' fill='black'/%3E%3C/svg%3E\")",
                                     maskSize: "50px 100%",
                                     maskRepeat: "repeat-x",
                                     marginBottom: "-20px",
-                                    willChange: 'transform'
+                                    willChange: 'transform',
+                                    backgroundColor: color
                                 }}
                             />
-                            <div 
-                                className="w-full bg-accentGreen"
+                            <div
+                                className="wave-element"
                                 style={{
                                     height: "32px",
                                     maskImage: "url(\"data:image/svg+xml,%3Csvg width='100' height='32' viewBox='0 0 100 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 32 Q 25 0, 50 32 T 100 32 L 100 0 L 0 0' fill='black'/%3E%3C/svg%3E\")",
                                     maskSize: "50px 100%",
                                     maskRepeat: "repeat-x",
-                                    willChange: 'transform'
+                                    willChange: 'transform',
+                                    backgroundColor: color
                                 }}
                             />
                         </motion.div>
@@ -129,10 +133,9 @@ const SectionDivider: React.FC<SectionDividerProps> = ({
     };
 
     return (
-        <div 
+        <div
             ref={ref}
-            className="w-full"
-            style={{ color: color }}
+            className="divider-wrapper"
         >
             {renderDivider()}
         </div>

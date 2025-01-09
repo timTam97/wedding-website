@@ -25,6 +25,7 @@
 .wedding-site {
   width: 100%;
   overflow-x: hidden;
+  background-color: #E1C4B7;
 }
 
 .hero-section,
@@ -39,9 +40,15 @@
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
+  background-color: #dbbc23; /* Add this line to match the main background */
+
 }
 
-/* Mobile only */
+.ceremony {
+  background-color: brown;
+}
+
+/* MOBILE SECTION */
 @media screen and (max-width: 768px) {
 
   .hero-section {
@@ -116,13 +123,22 @@
 .overlay-text h1 {
   font-size: 3.5rem;
   margin-bottom: 1rem;
-  color: #333;
+  color: #000000;
+  font-family: Daydream;
+  letter-spacing: 0.05em;
+  line-height: 1.8; /* Adds more vertical spacing */
+  transform: scale(1.6, 1.2);
+  font-weight: lighter
+
 }
 
 .overlay-text h2 {
   font-size: 2.5rem;
-  margin-bottom: 0.5rem;
-  color: #333;
+  margin-bottom: 1rem;
+  color: #000000;
+  font-family: Daydream;
+  letter-spacing: 0.05em;
+  font-weight: lighter
 }
 
 .overlay-text p {
@@ -137,7 +153,7 @@
 
 .rsvp-section {
   padding: 4rem 2rem;
-  background-color: #f9f9f9;
+  /* background-color: #f9f9f9; */
 }
 
 .rsvp-section h2 {

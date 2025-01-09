@@ -1,7 +1,13 @@
+@font-face {
+  font-family: "Daydream";
+  src: local("daydream"),
+    url("/fonts/daydream.ttf") format('truetype');
+}
+
 .photo-section {
   min-height: 100vh;
   display: flex;
-  background-color: #fcfaf5;
+  background-color: #E1C4B7;
   position: relative;
   padding: 4rem 0;
 }
@@ -35,7 +41,7 @@
   background-size: cover;
   background-position: center;
   border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 }
 
 .wave-divider {
@@ -63,12 +69,12 @@
   .section-content {
     flex-direction: column !important;
   }
-  
+
   .section-image {
     width: 100%;
     height: 300px;
   }
-  
+
   .section-text {
     text-align: center;
   }

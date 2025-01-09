@@ -1,0 +1,31 @@
+.divider-wrapper {
+    width: 100%;
+}
+
+.divider-container {
+    overflow: hidden;
+}
+
+.divider-container.half-waves {
+    margin-top: -8px;
+}
+
+.divider-container.waves {
+    padding: 32px 0;
+}
+
+.divider-motion {
+    width: 150%;
+    margin-left: -25%;
+}
+
+.wave-element {
+    width: 100%;
+}
+
+/* If you need any media queries, add them here */
+@media screen and (max-width: 768px) {
+    .divider-container.waves {
+        padding: 0px 0;
+    }
+}
