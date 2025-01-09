@@ -1,0 +1,75 @@
+.photo-section {
+  min-height: 100vh;
+  display: flex;
+  background-color: #fcfaf5;
+  position: relative;
+  padding: 4rem 0;
+}
+
+.section-content {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  align-items: center;
+  gap: 2rem;
+}
+
+.section-content.right-image {
+  flex-direction: row;
+}
+
+.section-content.left-image {
+  flex-direction: row-reverse;
+}
+
+.section-text {
+  flex: 1;
+  padding: 2rem;
+}
+
+.section-image {
+  flex: 1;
+  height: 500px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.wave-divider {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  transform: rotate(180deg);
+}
+
+.wave-divider svg {
+  position: relative;
+  display: block;
+  width: calc(100% + 1.3px);
+  height: 70px;
+}
+
+.wave-divider path {
+  fill: #fcfaf5;
+}
+
+@media (max-width: 768px) {
+  .section-content {
+    flex-direction: column !important;
+  }
+  
+  .section-image {
+    width: 100%;
+    height: 300px;
+  }
+  
+  .section-text {
+    text-align: center;
+  }
+}

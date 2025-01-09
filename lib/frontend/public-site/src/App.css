@@ -73,23 +73,37 @@
   .aws-logo {
     height: 1rem;
   }
+
+  .section-content {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .section-image {
+    width: 100%;
+    height: 300px;
+  }
+
+  .section-image img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .section-text {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Fix for right/left image layouts on mobile */
+  .right-image,
+  .left-image {
+    flex-direction: column;
+  }
 }
 
 .hero-section {
   background-image: url('/images/hero.jpg');
   padding-top: 60px;
-}
-
-.ceremony {
-  background-image: url('/images/ceremony.jpg');
-}
-
-.reception {
-  background-image: url('/images/reception.jpg');
-}
-
-.memories {
-  background-image: url('/images/memories.jpg');
 }
 
 .overlay-text {

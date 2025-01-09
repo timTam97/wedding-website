@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import "./App.css";
+import "./sections.css";
+import SectionDivider from "./components/SectionDivider";
 
 function App() {
     const [formData, setFormData] = useState({
@@ -19,14 +21,9 @@ function App() {
 
     // Animation variants for sections
     const sectionVariants = {
-        // hidden: { opacity: 0, y: 0 },
         visible: {
             opacity: 1,
             y: 0,
-            // transition: {
-            //     duration: 0.6,
-            //     ease: "easeOut",
-            // },
         },
     };
 
@@ -44,9 +41,6 @@ function App() {
 
             <motion.header
                 className="hero-section"
-            // initial={{ opacity: 0 }}
-            // animate={{ opacity: 1 }}
-            // transition={{ duration: 1 }}
             >
                 <div className="overlay-text">
                     <motion.h1
@@ -80,25 +74,50 @@ function App() {
                 initial="visible"
                 whileInView="visible"
                 animate="visible"
-            // viewport={{ once: false, amount: 0 }}
             >
-                <div className="overlay-text">
-                    <h2>The Ceremony</h2>
-                    <p>Join us for our special moment</p>
+                <div className="section-content right-image">
+                    <div className="section-text">
+                        <h2>The Ceremony</h2>
+                        <p>Join us for our special moment</p>
+                    </div>
+                    <div className="section-image">
+                        <img
+                            src="/images/ceremony.jpg"
+                            alt="Ceremony"
+                            loading="lazy"
+                        />
+                    </div>
+                </div>
+                <div className="wave-divider">
+                    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" />
+                    </svg>
                 </div>
             </motion.section>
-
+            <SectionDivider style='half-waves' color="#488ea6"/>
             <motion.section
                 className="photo-section reception"
                 variants={sectionVariants}
                 initial="visible"
                 whileInView="visible"
                 animate="visible"
-            // viewport={{ once: true, amount: 0.3 }}
             >
-                <div className="overlay-text">
-                    <h2>The Reception</h2>
-                    <p>Celebrate with us</p>
+                <div className="section-content left-image">
+                    <div className="section-text">
+                        <h2>The Reception</h2>
+                        <p>Celebrate with us</p>
+                    </div>
+                    <div className="section-image">
+                        <img
+                            src="/images/reception.jpg"
+                            alt="Ceremony"
+                            loading="lazy"
+                        />
+                    </div>                </div>
+                <div className="wave-divider">
+                    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" />
+                    </svg>
                 </div>
             </motion.section>
 
@@ -108,11 +127,18 @@ function App() {
                 initial="visible"
                 whileInView="visible"
                 animate="visible"
-            // viewport={{ once: true, amount: 0.3 }}
             >
-                <div className="overlay-text">
-                    <h2>Our Story</h2>
-                    <p>The journey that brought us here</p>
+                <div className="section-content right-image">
+                    <div className="section-text">
+                        <h2>Our Story</h2>
+                        <p>The journey that brought us here</p>
+                    </div>
+                    <div className="section-image" style={{ backgroundImage: "url('/images/story.jpg')" }} />
+                </div>
+                <div className="wave-divider">
+                    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" />
+                    </svg>
                 </div>
             </motion.section>
 
@@ -156,9 +182,7 @@ function App() {
                         />
                     </div>
                     <div className="form-group">
-                        <label htmlFor="attending">
-                            Will you be attending?
-                        </label>
+                        <label htmlFor="attending">Will you be attending?</label>
                         <select
                             id="attending"
                             value={formData.attending}
