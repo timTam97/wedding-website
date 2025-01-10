@@ -96,11 +96,6 @@
     height: 100%;
   }
 
-  .section-text {
-    width: 100%;
-    text-align: center;
-  }
-
   /* Fix for right/left image layouts on mobile */
   .right-image,
   .left-image {
@@ -141,14 +136,26 @@
   font-weight: lighter
 }
 
-.overlay-text p {
+/* .overlay-text p {
   font-size: 1.5rem;
   color: #666;
-}
+} */
 
 .date {
   margin-top: 1rem;
-  font-style: italic;
+
+  text-transform: uppercase;
+    letter-spacing: 4px;  /* Creates dramatic spacing between letters */
+    font-size: 0.9rem;    /* Smaller text size */
+    color: #000000;       /* Pure black color */
+    margin: 1.5rem 0;     /* Adds vertical spacing */
+    font-weight: 300;     /* Light font weight for elegance */
+    line-height: 1.8;
+    
+    font-size: 1.1rem;    /* Slightly larger than the location text */
+    letter-spacing: 2px;  /* Slightly less spacing for better readability */
+    margin-top: 2rem;     /* Creates separation from the location text */
+    color: #000000;
 }
 
 .rsvp-section {
