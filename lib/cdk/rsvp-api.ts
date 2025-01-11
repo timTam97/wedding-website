@@ -53,6 +53,7 @@ export default function RsvpApi(
                 TABLE_NAME: rsvpTable.tableName,
                 POWERTOOLS_SERVICE_NAME: "name-to-grouping-set",
                 POWERTOOLS_LOG_LEVEL: "info",
+                INDEX_NAME: "familyGroupingIdIndex",
             },
             memorySize: 1024,
         }

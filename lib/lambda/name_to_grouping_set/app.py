@@ -22,38 +22,42 @@ dynamodb = boto3.resource("dynamodb").Table(os.environ.get("TABLE_NAME"))
 
 
 @tracer.capture_lambda_handler
-@logger.inject_lambda_context(log_event=True)
+@logger.inject_lambda_context(log_event=False)
 def handler(event, _):
-    """
-    Lambda handler
-    """
-
-    # logger.info(event)
-
     # Get the name from the event
     full_name = json.loads(event["body"])["fullName"]
 
-    # Get the grouping set from DynamoDB
-    response = dynamodb.get_item(Key={"fullName": full_name})
+    # TODO: slightly normalise items to enable fuzzy search
+    # Jane Doe ==> jane doe
+    # John O'Cairn ==> john ocairn
+    # JoHn SMITH ==> john smith
+    # (yes i know i should use hamming distances. anyway)
 
-    # If the name is not found, return an empty list
+    response = dynamodb.get_item(Key={"fullName": full_name})
     if "Item" not in response:
         return {
             "statusCode": 404,
-            "body": [],
+            "body": json.dumps([]),
         }
 
+    # Query GSI for associated names
     grouping_id = response["Item"]["groupingId"]
+    res = dynamodb.query(
+        IndexName=os.environ.get("INDEX_NAME"),
+        KeyConditionExpression="groupingId = :groupingId",
+        ExpressionAttributeValues={":groupingId": grouping_id},
+    )
 
-    # If the grouping set is empty, return an empty list
-    # if grouping_set == []:
-    #     return {
-    #         "statusCode": 200,
-    #         "body": [],
-    #     }
+    # This case means that the person is not part of a group
+    # Always 1 item
+    if "Items" not in res:
+        return {
+            "statusCode": 200,
+            "body": json.dumps({"people": [response["Item"]]}),
+        }
 
-    # Otherwise, return the grouping set
+    # Always >=2 items
     return {
         "statusCode": 200,
-        "body": grouping_id,
+        "body": json.dumps({"people": res["Items"]}),
     }

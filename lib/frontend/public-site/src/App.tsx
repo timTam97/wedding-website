@@ -35,8 +35,7 @@ function App() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
             >
-                This site is currently under active development. Features may
-                break and components may change.
+                This site is currently under active development. Expect things to break 🙂
             </motion.div>
 
             <motion.header className="hero-section">
@@ -74,7 +73,7 @@ function App() {
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ delay: 0.8, duration: 0.8 }}
                     >
-                        SEPTEMBER 25 2025{<br />}
+                        SEPTEMBER 25, 2025{<br />}
                         {<br />}TATRA RECEPTIONS, MOUNT DANDENONG
                     </motion.p>
                 </div>
