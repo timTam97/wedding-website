@@ -27,8 +27,6 @@ import {
     Card,
     CardContent,
     IconButton,
-    Fade,
-    Grow,
     Dialog,
     DialogTitle,
     DialogContent,
@@ -47,8 +45,6 @@ import {
     Clear as ClearIcon,
     InfoOutlined as InfoOutlinedIcon,
 } from "@mui/icons-material";
-// import HelpOutlineOutlinedIcon, CheckIcon from "@mui/icons-material/HelpOutlineOutlined";
-import { FloatingIcons } from "./components/decorative/WeddingIcons";
 
 interface AttendeeItem {
     normalisedFullName: string;
@@ -58,16 +54,6 @@ interface AttendeeItem {
     isAttending: boolean;
     dietary: string;
 }
-
-const BackgroundGradient = styled("div")({
-    position: "fixed",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    background: "linear-gradient(135deg, #f6f8fa 0%, #eef2f5 100%)",
-    zIndex: -2,
-});
 
 const App: React.FC = () => {
     const [attendees, setAttendees] = useState<AttendeeItem[]>([]);
@@ -193,11 +179,6 @@ const App: React.FC = () => {
         ({ theme }: { theme: Theme }) => ({
             minHeight: "100vh",
             paddingBottom: theme.spacing(8),
-            // "& .MuiPaper-root": {
-            //     // "&:hover": {
-            //     //     transform: "translateY(-2px)",
-            //     // },
-            // },
             "& .section-title": {
                 position: "relative",
                 "&::after": {
@@ -216,11 +197,7 @@ const App: React.FC = () => {
 
     return (
         <>
-            {/* <BackgroundGradient /> */}
-            {/* <BackgroundPattern /> */}
-            {/* <FloatingIcons /> */}
             <StyledContainer maxWidth="xl">
-                {/* <Fade in timeout={800}> */}
                 <Typography
                     variant="h2"
                     component="h1"
@@ -259,9 +236,6 @@ const App: React.FC = () => {
                         if anything breaks, idk
                     </Box>
                 </Typography>
-                {/* </Fade> */}
-
-                {/* <Grow in timeout={1000}> */}
                 <Box mb={6}>
                     <Typography
                         variant="h4"
@@ -278,9 +252,6 @@ const App: React.FC = () => {
                         onDelete={deleteAttendee}
                     />
                 </Box>
-                {/* </Grow> */}
-
-                {/* <Grow in timeout={1200}> */}
                 <Box mb={6}>
                     <Typography
                         variant="h4"
@@ -297,9 +268,6 @@ const App: React.FC = () => {
                         onDelete={deleteAttendee}
                     />
                 </Box>
-                {/* </Grow> */}
-
-                {/* <Grow in timeout={1400}> */}
                 <Box mb={6}>
                     <Typography
                         variant="h4"
@@ -316,8 +284,6 @@ const App: React.FC = () => {
                         onDelete={deleteAttendee}
                     />
                 </Box>
-                {/* </Grow> */}
-
                 <AddAttendeeForm onAdd={updateOrAddAttendee} />
             </StyledContainer>
         </>
@@ -336,10 +302,8 @@ const AttendeeList: React.FC<AttendeeListProps> = ({
     onDelete,
 }) => {
     const theme = useTheme();
-    const isMobile = useMediaQuery(theme.breakpoints.down("md"));
     const [editingId, setEditingId] = useState<string | null>(null);
     const [editValues, setEditValues] = useState<Partial<AttendeeItem>>({});
-    const [loading, setLoading] = useState<boolean>(false);
     const [deleteDialog, setDeleteDialog] = useState<{
         open: boolean;
         attendee: AttendeeItem | null;
@@ -428,17 +392,6 @@ const AttendeeList: React.FC<AttendeeListProps> = ({
                             ? "Yes"
                             : "No"}
                     </Alert>
-                    {/* <Checkbox
-                        checked={attendee[field] as boolean}
-                        onChange={() =>
-                            onUpdate({
-                                ...attendee,
-                                [field]: !attendee[field],
-                            })
-                        }
-                        color="primary"
-                        disabled={field === "hasInitiallyResponded"}
-                    /> */}
                 </TableCell>
             );
         }
@@ -465,14 +418,12 @@ const AttendeeList: React.FC<AttendeeListProps> = ({
     };
 
     return (
-        // <>
         <Box sx={{ pt: 2 }}>
             <TableContainer component={Paper} elevation={2}>
                 <Table>
                     <TableHead>
                         <TableRow>
                             <TableCell>Full Name</TableCell>
-                            {/* {!isMobile && ( */}
                             <TableCell>
                                 Normalised Name{" "}
                                 {
@@ -498,7 +449,6 @@ const AttendeeList: React.FC<AttendeeListProps> = ({
                                     </Tooltip>
                                 }
                             </TableCell>
-                            {/* )} */}
                             <TableCell>Group ID</TableCell>
                             <TableCell>RSVP Status</TableCell>
 
