@@ -22,18 +22,18 @@ dynamodb = boto3.resource("dynamodb").Table(os.environ.get("TABLE_NAME"))
 
 
 @tracer.capture_lambda_handler
-@logger.inject_lambda_context(log_event=False)
+@logger.inject_lambda_context(log_event=True)
 def handler(event, _):
     # Get the name from the event
-    full_name = json.loads(event["body"])["fullName"]
+    normalised_full_name = event.get("queryStringParameters").get("normalisedFullName")
 
-    # TODO: slightly normalise items to enable fuzzy search
-    # Jane Doe ==> jane doe
-    # John O'Cairn ==> john ocairn
-    # JoHn SMITH ==> john smith
-    # (yes i know i should use hamming distances. anyway)
+    if not normalised_full_name:
+        return {
+            "statusCode": 400,
+            "body": json.dumps({"message": "Missing normalisedFullName"}),
+        }
 
-    response = dynamodb.get_item(Key={"fullName": full_name})
+    response = dynamodb.get_item(Key={"normalisedFullName": normalised_full_name})
     if "Item" not in response:
         return {
             "statusCode": 404,

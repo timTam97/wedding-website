@@ -7,9 +7,13 @@ import {
     Duration,
     RemovalPolicy,
     CfnOutput,
+    aws_apigatewayv2,
 } from "aws-cdk-lib";
 
-export default function PublicWebsite(stack: Stack) {
+export default function PublicWebsite(
+    stack: Stack,
+    rsvpApi: aws_apigatewayv2.HttpApi
+) {
     const publicSiteFrontendBucket = new aws_s3.Bucket(
         stack,
         "PublicWebsiteFrontendBucket",
@@ -23,6 +27,9 @@ export default function PublicWebsite(stack: Stack) {
     );
     new aws_s3_deployment.BucketDeployment(stack, "PublicWebsiteDeployment", {
         sources: [
+            aws_s3_deployment.Source.jsonData("settings.json", {
+                rsvpApiUrl: rsvpApi.apiEndpoint,
+            }),
             aws_s3_deployment.Source.asset("lib/frontend/public-site/dist"),
         ],
         destinationBucket: publicSiteFrontendBucket,

@@ -36,7 +36,7 @@ export const AddAttendeeForm: React.FC<AddAttendeeFormProps> = ({ onAdd }) => {
                 isAttending,
                 hasInitiallyResponded: false,
                 groupingId: groupId || fullName.split(" ")[0].toLowerCase(),
-                dietary: dietary || "No specified dietary requirements",
+                dietary: dietary || "",
             });
             setFeedback({
                 type: "success",

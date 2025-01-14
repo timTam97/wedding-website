@@ -1,23 +1,25 @@
-import { useState } from "react";
 import { motion } from "motion/react";
 import "./App.css";
 import "./sections.css";
 import SectionDivider from "./components/SectionDivider";
+import RSVPSection from "./components/RSVPSection";
+import { useEffect } from "react";
+import axios from "axios";
+
+export interface configSettingsType {
+    rsvpApiUrl: string;
+}
 
 function App() {
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        attending: "yes",
-        guests: "0",
-        dietary: "",
-    });
-
-    const handleSubmit = (e: React.FormEvent) => {
-        e.preventDefault();
-        console.log("Form submitted:", formData);
-        alert("Thank you for your RSVP!");
-    };
+    useEffect(() => {
+        axios
+            .get(`${window.location.origin}/settings.json`)
+            .then((response) => {
+                const res = response.data as configSettingsType;
+                sessionStorage.setItem("rsvpApiUrl", res.rsvpApiUrl);
+                return res;
+            });
+    }, []);
 
     // Animation variants for sections
     const sectionVariants = {
@@ -35,7 +37,8 @@ function App() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
             >
-                This site is currently under active development. Expect things to break 🙂
+                This site is currently under active development. Expect things
+                to break 🙂
             </motion.div>
 
             <motion.header className="hero-section">
@@ -154,100 +157,7 @@ function App() {
                 </div>
             </motion.section>
             <SectionDivider style="waves" color="#601806" />
-            <motion.section
-                className="rsvp-section"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-            >
-                <h2>RSVP</h2>
-                <form className="rsvp-form" onSubmit={handleSubmit}>
-                    <div className="form-group">
-                        <label htmlFor="name">Full Name</label>
-                        <input
-                            type="text"
-                            id="name"
-                            value={formData.name}
-                            onChange={(e) =>
-                                setFormData({
-                                    ...formData,
-                                    name: e.target.value,
-                                })
-                            }
-                            required
-                        />
-                    </div>
-                    <div className="form-group">
-                        <label htmlFor="email">Email</label>
-                        <input
-                            type="email"
-                            id="email"
-                            value={formData.email}
-                            onChange={(e) =>
-                                setFormData({
-                                    ...formData,
-                                    email: e.target.value,
-                                })
-                            }
-                            required
-                        />
-                    </div>
-                    <div className="form-group">
-                        <label htmlFor="attending">
-                            Will you be attending?
-                        </label>
-                        <select
-                            id="attending"
-                            value={formData.attending}
-                            onChange={(e) =>
-                                setFormData({
-                                    ...formData,
-                                    attending: e.target.value,
-                                })
-                            }
-                        >
-                            <option value="yes">Yes, I'll be there!</option>
-                            <option value="no">Sorry, I can't make it</option>
-                        </select>
-                    </div>
-                    <div className="form-group">
-                        <label htmlFor="guests">Number of Guests</label>
-                        <select
-                            id="guests"
-                            value={formData.guests}
-                            onChange={(e) =>
-                                setFormData({
-                                    ...formData,
-                                    guests: e.target.value,
-                                })
-                            }
-                        >
-                            <option value="0">Just me</option>
-                            <option value="1">+1</option>
-                            <option value="2">+2</option>
-                            <option value="3">+3</option>
-                        </select>
-                    </div>
-                    <div className="form-group">
-                        <label htmlFor="dietary">Dietary Requirements</label>
-                        <textarea
-                            id="dietary"
-                            value={formData.dietary}
-                            onChange={(e) =>
-                                setFormData({
-                                    ...formData,
-                                    dietary: e.target.value,
-                                })
-                            }
-                            placeholder="Please let us know of any dietary requirements"
-                        />
-                    </div>
-                    <button type="submit" className="submit-btn">
-                        Submit RSVP
-                    </button>
-                </form>
-            </motion.section>
+            <RSVPSection />
             <motion.div
                 className="site-footer"
                 initial={{ opacity: 0 }}

@@ -20,7 +20,7 @@ export default function RsvpApi(
     stack: Stack,
     lambdaOptions: DefaultLambdaOptions,
     bundlingOptions: BundlingOptions
-) {
+): apig.HttpApi {
     // DynamoDB table for storing attendees, and RSVP responses
     const rsvpTable = new ddb.TableV2(stack, "RsvpTable", {
         partitionKey: {
@@ -88,4 +88,6 @@ export default function RsvpApi(
     new CfnOutput(stack, "RsvpManagementPublicApiUrl", {
         value: rsvpManagementPublicApi.apiEndpoint,
     });
+
+    return rsvpManagementPublicApi;
 }

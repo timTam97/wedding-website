@@ -39,8 +39,12 @@ export class WeddingSiteStack extends cdk.Stack {
         };
 
         // Deploy CF/S3 frontends
-        PublicWebsite(this);
+        const rsvpApi = RsvpApi(
+            this,
+            defaultLambdaOptions,
+            defaultPythonBundling
+        );
+        PublicWebsite(this, rsvpApi);
         AdminPortal(this);
-        RsvpApi(this, defaultLambdaOptions, defaultPythonBundling);
     }
 }
