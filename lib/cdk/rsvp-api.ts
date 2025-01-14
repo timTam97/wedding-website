@@ -24,7 +24,7 @@ export default function RsvpApi(
     // DynamoDB table for storing attendees, and RSVP responses
     const rsvpTable = new ddb.TableV2(stack, "RsvpTable", {
         partitionKey: {
-            name: "fullName",
+            name: "normalisedFullName",
             type: ddb.AttributeType.STRING,
         },
         globalSecondaryIndexes: [
