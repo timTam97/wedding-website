@@ -1,15 +1,88 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import App from "./App";
 import { createRoot } from "react-dom/client";
-import { ThemeProvider, CssBaseline } from "@mui/material";
+import {
+    ThemeProvider,
+    CssBaseline,
+    CircularProgress,
+    Box,
+} from "@mui/material";
+import { Auth0Provider, withAuthenticationRequired } from "@auth0/auth0-react";
 import { theme } from "./theme";
+import axios from "axios";
+
+export interface ConfigSettings {
+    identityPoolId: string;
+    clientId: string;
+    auth0Domain: string;
+    tableName: string;
+}
+
+const AppWrapper: React.FC = () => {
+    const [settings, setSettings] = useState<ConfigSettings | null>(null);
+    const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        const loadSettings = async () => {
+            try {
+                const response = await axios.get<ConfigSettings>(
+                    `${window.location.origin}/settings.json`
+                );
+                setSettings(response.data);
+            } catch (err) {
+                setError("Failed to load settings");
+                console.error("Error loading settings:", err);
+            }
+        };
+
+        loadSettings();
+    }, []);
+
+    if (error) {
+        return (
+            <Box
+                display="flex"
+                justifyContent="center"
+                alignItems="center"
+                minHeight="100vh"
+            >
+                <div>Error: {error}</div>
+            </Box>
+        );
+    }
+
+    if (!settings) {
+        return (
+            <Box
+                display="flex"
+                justifyContent="center"
+                alignItems="center"
+                minHeight="100vh"
+            >
+                <CircularProgress />
+            </Box>
+        );
+    }
+
+    const ProtectedApp = withAuthenticationRequired(App);
+
+    return (
+        <Auth0Provider
+            domain={settings.auth0Domain}
+            clientId={settings.clientId}
+            authorizationParams={{
+                redirect_uri: window.location.origin,
+            }}
+        >
+            <React.StrictMode>
+                <ThemeProvider theme={theme}>
+                    <CssBaseline />
+                    <ProtectedApp />
+                </ThemeProvider>
+            </React.StrictMode>
+        </Auth0Provider>
+    );
+};
 
 const root = createRoot(document.getElementById("root")!);
-root.render(
-    <React.StrictMode>
-        <ThemeProvider theme={theme}>
-            <CssBaseline />
-            <App />
-        </ThemeProvider>
-    </React.StrictMode>
-);
+root.render(<AppWrapper />);

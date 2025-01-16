@@ -9,6 +9,7 @@ cdk.out
 
 .Python
 [Bb]in
+Lib
 [Ii]nclude
 [Ll]ib64
 [Ll]ocal
@@ -17,3 +18,4 @@ pyvenv.cfg
 .venv
 pip-selfcheck.json
 lib/frontend/admin-portal/.env
+lib/frontend/**/settings.json
