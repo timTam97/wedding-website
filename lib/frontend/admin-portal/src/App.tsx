@@ -26,7 +26,7 @@ const App: React.FC = () => {
 
     useEffect(() => {
         const initializeDynamoDB = async () => {
-            axios
+            await axios
                 .get(`${window.location.origin}/settings.json`)
                 .then((response) => {
                     const res = response.data as ConfigSettings;
