@@ -23,9 +23,6 @@ const App: React.FC = () => {
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const dynamoDBRef = useRef<DynamoDBClient | null>(null);
-    const [tableName, setTableName] = useState<string>("");
-
-    // const TABLE_NAME = import.meta.env.VITE_APP_TABLE_NAME!;
 
     useEffect(() => {
         const initializeDynamoDB = async () => {
@@ -39,7 +36,6 @@ const App: React.FC = () => {
                     );
                     sessionStorage.setItem("auth0Domain", res.auth0Domain);
                     sessionStorage.setItem("tableName", res.tableName);
-                    setTableName(res.tableName);
                     return res;
                 });
             try {
@@ -86,7 +82,7 @@ const App: React.FC = () => {
         }
         try {
             const params = {
-                TableName: tableName,
+                TableName: sessionStorage.getItem("tableName")!,
             };
             const result = await dynamoDBRef.current.send(
                 new ScanCommand(params)
@@ -124,7 +120,7 @@ const App: React.FC = () => {
         }
         try {
             const params = {
-                TableName: tableName,
+                TableName: sessionStorage.getItem("tableName")!,
                 Item: {
                     fullName: { S: attendee.fullName },
                     normalisedFullName: { S: attendee.normalisedFullName },
@@ -157,7 +153,7 @@ const App: React.FC = () => {
         }
         try {
             const params = {
-                TableName: tableName,
+                TableName: sessionStorage.getItem("tableName")!,
                 Key: { normalisedFullName: { S: normalisedFullName } },
             };
             await dynamoDBRef.current.send(new DeleteItemCommand(params));
