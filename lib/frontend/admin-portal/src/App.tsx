@@ -49,7 +49,6 @@ const App: React.FC = () => {
                     const credentialProvider = fromCognitoIdentityPool({
                         identityPoolId:
                             sessionStorage.getItem("identityPoolId")!,
-                        // "ap-southeast-2:dd90a77b-594c-4693-90ec-93fde64b8033",
                         clientConfig: { region: "ap-southeast-2" },
                         logins: {
                             [domain]: id,
@@ -60,8 +59,6 @@ const App: React.FC = () => {
                         region: "ap-southeast-2",
                         credentials: credentialProvider,
                     });
-
-                    // After DynamoDB client is initialized, fetch attendees
                     await fetchAttendees();
                 }
             } catch (error: any) {
@@ -97,7 +94,7 @@ const App: React.FC = () => {
                         hasInitiallyResponded:
                             item.hasInitiallyResponded.BOOL ?? false,
                         dietary:
-                            item.dietary.S ?? // EMPTY STRING CHECK PLSSS
+                            item.dietary.S ?? // @TODO EMPTY STRING CHECK PLSSS
                             "No specified dietary requirements",
                     }))
                 );

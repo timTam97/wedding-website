@@ -7,11 +7,7 @@ import {
     CircularProgress,
     Box,
 } from "@mui/material";
-import {
-    Auth0Provider,
-    useAuth0,
-    withAuthenticationRequired,
-} from "@auth0/auth0-react";
+import { Auth0Provider, withAuthenticationRequired } from "@auth0/auth0-react";
 import { theme } from "./theme";
 import axios from "axios";
 
