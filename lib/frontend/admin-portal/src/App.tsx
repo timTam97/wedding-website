@@ -102,7 +102,6 @@ const App: React.FC = () => {
                     }))
                 );
             }
-            console.log(result);
             setLoading(false);
         } catch (err) {
             setError("Failed to fetch attendees");
