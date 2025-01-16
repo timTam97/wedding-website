@@ -44,7 +44,7 @@ export class WeddingSiteStack extends cdk.Stack {
             defaultLambdaOptions,
             defaultPythonBundling
         );
-        PublicWebsite(this, rsvpApi);
-        AdminPortal(this);
+        PublicWebsite(this, rsvpApi.rsvpApi);
+        AdminPortal(this, rsvpApi.rsvpTable);
     }
 }

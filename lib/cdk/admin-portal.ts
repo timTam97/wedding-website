@@ -7,9 +7,42 @@ import {
     Duration,
     RemovalPolicy,
     CfnOutput,
+    aws_iam,
+    aws_ssm,
+    aws_dynamodb as ddb,
 } from "aws-cdk-lib";
 
-export default function AdminPortal(stack: Stack) {
+import { IdentityPool } from "@aws-cdk/aws-cognito-identitypool-alpha";
+
+export default function AdminPortal(stack: Stack, rsvpTable: ddb.TableV2) {
+    const auth0OidcProvider = new aws_iam.OpenIdConnectProvider(
+        stack,
+        "Auth0Provider",
+        {
+            url:
+                "https://" +
+                aws_ssm.StringParameter.valueForStringParameter(
+                    stack,
+                    "AUTH0_DOMAIN"
+                ),
+            clientIds: [
+                aws_ssm.StringParameter.valueForStringParameter(
+                    stack,
+                    "AUTH0_CLIENT_ID"
+                ),
+            ],
+        }
+    );
+
+    const idp = new IdentityPool(stack, "Auth0IdentityPool", {
+        authenticationProviders: {
+            openIdConnectProviders: [auth0OidcProvider],
+        },
+        identityPoolName: "auth0AdminSiteIdentityPool",
+    });
+
+    rsvpTable.grantReadWriteData(idp.authenticatedRole);
+
     const adminPortalFrontendBucket = new aws_s3.Bucket(
         stack,
         "AdminPortalFrontendBucket",
@@ -22,7 +55,23 @@ export default function AdminPortal(stack: Stack) {
         }
     );
     new aws_s3_deployment.BucketDeployment(stack, "AdminPortalDeployment", {
+        // IDP ID
+        // auth0 domain
+        // table name
+        // client id
         sources: [
+            aws_s3_deployment.Source.jsonData("settings.json", {
+                identityPoolId: idp.identityPoolId,
+                auth0Domain: aws_ssm.StringParameter.valueForStringParameter(
+                    stack,
+                    "AUTH0_DOMAIN"
+                ),
+                tableName: rsvpTable.tableName,
+                clientId: aws_ssm.StringParameter.valueForStringParameter(
+                    stack,
+                    "AUTH0_CLIENT_ID"
+                ),
+            }),
             aws_s3_deployment.Source.asset("lib/frontend/admin-portal/dist"),
         ],
         destinationBucket: adminPortalFrontendBucket,
@@ -50,6 +99,7 @@ export default function AdminPortal(stack: Stack) {
             comment: "Distribution for admin portal",
         }
     );
+
     new CfnOutput(stack, "AdminPortalDomainName", {
         value: distro.domainName,
     });

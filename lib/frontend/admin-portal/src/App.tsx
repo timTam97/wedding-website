@@ -1,46 +1,96 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
     DynamoDBClient,
     ScanCommand,
     PutItemCommand,
     DeleteItemCommand,
 } from "@aws-sdk/client-dynamodb";
-import {
-    Box,
-    CircularProgress,
-    Alert,
-    Typography,
-} from "@mui/material";
+import { fromCognitoIdentityPool } from "@aws-sdk/credential-providers";
+import axios from "axios";
+import { Box, CircularProgress, Alert, Typography } from "@mui/material";
 import { AttendeeList } from "./components/AttendeeList";
 import { AddAttendeeForm } from "./components/AddAttendeeForm";
 import { StyledContainer } from "./components/StyledContainer";
 import { AttendeeItem } from "./types/attendee";
+import LoginButton from "./components/LoginButton";
+import LogoutButton from "./components/LogoutButton";
+import { useAuth0 } from "@auth0/auth0-react";
+import { ConfigSettings } from "./main";
 
 const App: React.FC = () => {
+    const { isAuthenticated, getIdTokenClaims } = useAuth0();
     const [attendees, setAttendees] = useState<AttendeeItem[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
+    const dynamoDBRef = useRef<DynamoDBClient | null>(null);
+    const [tableName, setTableName] = useState<string>("");
 
-    const dynamoDB = new DynamoDBClient({
-        region: import.meta.env.VITE_APP_AWS_REGION || "ap-southeast-2",
-        credentials: {
-            accessKeyId: import.meta.env.VITE_APP_AWS_ACCESS_KEY_ID!,
-            secretAccessKey: import.meta.env.VITE_APP_AWS_SECRET_ACCESS_KEY!,
-        },
-    });
-
-    const TABLE_NAME = import.meta.env.VITE_APP_TABLE_NAME!;
+    // const TABLE_NAME = import.meta.env.VITE_APP_TABLE_NAME!;
 
     useEffect(() => {
-        fetchAttendees();
-    }, []);
+        const initializeDynamoDB = async () => {
+            axios
+                .get(`${window.location.origin}/settings.json`)
+                .then((response) => {
+                    const res = response.data as ConfigSettings;
+                    sessionStorage.setItem(
+                        "identityPoolId",
+                        res.identityPoolId
+                    );
+                    sessionStorage.setItem("auth0Domain", res.auth0Domain);
+                    sessionStorage.setItem("tableName", res.tableName);
+                    setTableName(res.tableName);
+                    return res;
+                });
+            try {
+                const idTokenPre = await getIdTokenClaims();
+                const id = idTokenPre?.__raw;
+                const domain = idTokenPre?.iss
+                    ?.replace("https://", "")
+                    .replace(/\/$/, "");
+
+                if (id && domain) {
+                    const credentialProvider = fromCognitoIdentityPool({
+                        identityPoolId:
+                            sessionStorage.getItem("identityPoolId")!,
+                        // "ap-southeast-2:dd90a77b-594c-4693-90ec-93fde64b8033",
+                        clientConfig: { region: "ap-southeast-2" },
+                        logins: {
+                            [domain]: id,
+                        },
+                    });
+
+                    dynamoDBRef.current = new DynamoDBClient({
+                        region: "ap-southeast-2",
+                        credentials: credentialProvider,
+                    });
+
+                    // After DynamoDB client is initialized, fetch attendees
+                    await fetchAttendees();
+                }
+            } catch (error: any) {
+                setError(
+                    "Failed to initialize DynamoDB client: " + error.message
+                );
+                setLoading(false);
+            }
+        };
+
+        initializeDynamoDB();
+    }, [isAuthenticated]);
 
     const fetchAttendees = async (): Promise<void> => {
+        if (!dynamoDBRef.current) {
+            setError("DynamoDB client not initialized");
+            return;
+        }
         try {
             const params = {
-                TableName: TABLE_NAME,
+                TableName: tableName,
             };
-            const result = await dynamoDB.send(new ScanCommand(params));
+            const result = await dynamoDBRef.current.send(
+                new ScanCommand(params)
+            );
             if (result.Items) {
                 setAttendees(
                     result.Items.map((item) => ({
@@ -51,7 +101,7 @@ const App: React.FC = () => {
                         hasInitiallyResponded:
                             item.hasInitiallyResponded.BOOL ?? false,
                         dietary:
-                            item.dietary.S ??
+                            item.dietary.S ?? // EMPTY STRING CHECK PLSSS
                             "No specified dietary requirements",
                     }))
                 );
@@ -68,9 +118,13 @@ const App: React.FC = () => {
     const updateOrAddAttendee = async (
         attendee: AttendeeItem
     ): Promise<void> => {
+        if (!dynamoDBRef.current) {
+            setError("DynamoDB client not initialized");
+            return;
+        }
         try {
             const params = {
-                TableName: TABLE_NAME,
+                TableName: tableName,
                 Item: {
                     fullName: { S: attendee.fullName },
                     normalisedFullName: { S: attendee.normalisedFullName },
@@ -84,7 +138,9 @@ const App: React.FC = () => {
                     dietary: { S: attendee.dietary },
                 },
             };
-            const res = await dynamoDB.send(new PutItemCommand(params));
+            const res = await dynamoDBRef.current.send(
+                new PutItemCommand(params)
+            );
             await fetchAttendees();
         } catch (err) {
             setError("Failed to update attendee");
@@ -95,12 +151,16 @@ const App: React.FC = () => {
     const deleteAttendee = async (
         normalisedFullName: string
     ): Promise<void> => {
+        if (!dynamoDBRef.current) {
+            setError("DynamoDB client not initialized");
+            return;
+        }
         try {
             const params = {
-                TableName: TABLE_NAME,
+                TableName: tableName,
                 Key: { normalisedFullName: { S: normalisedFullName } },
             };
-            await dynamoDB.send(new DeleteItemCommand(params));
+            await dynamoDBRef.current.send(new DeleteItemCommand(params));
             await fetchAttendees();
         } catch (err) {
             setError("Failed to delete attendee");
@@ -138,6 +198,7 @@ const App: React.FC = () => {
 
     return (
         <>
+            {isAuthenticated ? <LogoutButton /> : <LoginButton />}
             <StyledContainer maxWidth="xl">
                 <Typography
                     variant="h2"
@@ -230,7 +291,5 @@ const App: React.FC = () => {
         </>
     );
 };
-
-
 
 export default App;
