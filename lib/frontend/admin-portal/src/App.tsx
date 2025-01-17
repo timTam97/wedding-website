@@ -12,7 +12,6 @@ import { AttendeeList } from "./components/AttendeeList";
 import { AddAttendeeForm } from "./components/AddAttendeeForm";
 import { StyledContainer } from "./components/StyledContainer";
 import { AttendeeItem } from "./types/attendee";
-import LoginButton from "./components/LoginButton";
 import LogoutButton from "./components/LogoutButton";
 import { useAuth0 } from "@auth0/auth0-react";
 import { ConfigSettings } from "./main";
@@ -190,7 +189,7 @@ const App: React.FC = () => {
 
     return (
         <>
-            {isAuthenticated ? <LogoutButton /> : <LoginButton />}
+            <br />
             <StyledContainer maxWidth="xl">
                 <Typography
                     variant="h2"
@@ -279,6 +278,17 @@ const App: React.FC = () => {
                     />
                 </Box>
                 <AddAttendeeForm onAdd={updateOrAddAttendee} />
+                <Box
+                    sx={{
+                        display: 'flex',
+                        justifyContent: 'center',
+                        mt: 4,
+                        mb: 3,
+                        bottom: 20,
+                    }}
+                >
+                    <LogoutButton />
+                </Box>
             </StyledContainer>
         </>
     );
