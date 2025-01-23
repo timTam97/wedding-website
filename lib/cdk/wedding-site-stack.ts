@@ -1,5 +1,11 @@
 import * as cdk from "aws-cdk-lib";
-import { aws_lambda, BundlingOptions } from "aws-cdk-lib";
+import {
+    aws_lambda,
+    BundlingOptions,
+    aws_certificatemanager as acm,
+    aws_route53 as r53,
+    aws_ssm as ssm,
+} from "aws-cdk-lib";
 import { Construct } from "constructs";
 import PublicWebsite from "./public-site";
 import AdminPortal from "./admin-portal";
@@ -13,7 +19,14 @@ export interface DefaultLambdaOptions {
 }
 
 export class WeddingSiteStack extends cdk.Stack {
-    constructor(scope: Construct, id: string, props?: cdk.StackProps) {
+    constructor(
+        scope: Construct,
+        id: string,
+        props: cdk.StackProps,
+        acmCert: acm.Certificate,
+        domainName: string,
+        hostedZone: r53.HostedZone
+    ) {
         super(scope, id, props);
 
         /**
@@ -38,13 +51,34 @@ export class WeddingSiteStack extends cdk.Stack {
             ],
         };
 
+        const domainNameParameter = new ssm.StringParameter(
+            this,
+            "domainNameParameter",
+            {
+                parameterName: "DOMAIN_NAME",
+                stringValue: domainName,
+            }
+        );
+
         // Deploy CF/S3 frontends
         const rsvpApi = RsvpApi(
             this,
             defaultLambdaOptions,
             defaultPythonBundling
         );
-        PublicWebsite(this, rsvpApi.rsvpApi);
-        AdminPortal(this, rsvpApi.rsvpTable);
+        PublicWebsite(
+            this,
+            rsvpApi.rsvpApi,
+            acmCert,
+            domainNameParameter.stringValue,
+            hostedZone
+        );
+        AdminPortal(
+            this,
+            rsvpApi.rsvpTable,
+            acmCert,
+            domainNameParameter.stringValue,
+            hostedZone
+        );
     }
 }

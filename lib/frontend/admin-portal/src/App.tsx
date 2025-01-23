@@ -280,8 +280,8 @@ const App: React.FC = () => {
                 <AddAttendeeForm onAdd={updateOrAddAttendee} />
                 <Box
                     sx={{
-                        display: 'flex',
-                        justifyContent: 'center',
+                        display: "flex",
+                        justifyContent: "center",
                         mt: 4,
                         mb: 3,
                         bottom: 20,

@@ -10,21 +10,24 @@ import {
     aws_iam,
     aws_ssm,
     aws_dynamodb as ddb,
+    aws_certificatemanager as acm,
+    aws_route53 as r53,
 } from "aws-cdk-lib";
 
 import { IdentityPool } from "@aws-cdk/aws-cognito-identitypool-alpha";
 
-export default function AdminPortal(stack: Stack, rsvpTable: ddb.TableV2) {
+export default function AdminPortal(
+    stack: Stack,
+    rsvpTable: ddb.TableV2,
+    acmCert: acm.Certificate,
+    domainName: string,
+    hostedZone: r53.HostedZone
+) {
     const auth0OidcProvider = new aws_iam.OpenIdConnectProvider(
         stack,
         "Auth0Provider",
         {
-            url:
-                "https://" +
-                aws_ssm.StringParameter.valueForStringParameter(
-                    stack,
-                    "AUTH0_DOMAIN"
-                ),
+            url: "https://login." + domainName,
             clientIds: [
                 aws_ssm.StringParameter.valueForStringParameter(
                     stack,
@@ -55,17 +58,10 @@ export default function AdminPortal(stack: Stack, rsvpTable: ddb.TableV2) {
         }
     );
     new aws_s3_deployment.BucketDeployment(stack, "AdminPortalDeployment", {
-        // IDP ID
-        // auth0 domain
-        // table name
-        // client id
         sources: [
             aws_s3_deployment.Source.jsonData("settings.json", {
                 identityPoolId: idp.identityPoolId,
-                auth0Domain: aws_ssm.StringParameter.valueForStringParameter(
-                    stack,
-                    "AUTH0_DOMAIN"
-                ),
+                auth0Domain: "login." + domainName,
                 tableName: rsvpTable.tableName,
                 clientId: aws_ssm.StringParameter.valueForStringParameter(
                     stack,
@@ -97,8 +93,18 @@ export default function AdminPortal(stack: Stack, rsvpTable: ddb.TableV2) {
             ],
             defaultRootObject: "index.html",
             comment: "Distribution for admin portal",
+            httpVersion: aws_cloudfront.HttpVersion.HTTP2_AND_3,
+            minimumProtocolVersion:
+                aws_cloudfront.SecurityPolicyProtocol.TLS_V1_2_2021,
+            domainNames: ["admin." + domainName],
+            certificate: acmCert,
         }
     );
+    const cnameRecord = new r53.CnameRecord(stack, "AdminPortalCnameRecord", {
+        zone: hostedZone,
+        recordName: "admin",
+        domainName: distro.distributionDomainName,
+    });
 
     new CfnOutput(stack, "AdminPortalDomainName", {
         value: distro.domainName,
