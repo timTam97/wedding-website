@@ -54,9 +54,31 @@ export default function RsvpApi(
     );
     rsvpTable.grantReadWriteData(nameToGroupingSetFunction);
 
+    const handleSubmitDataFunction = new aws_lambda.Function(
+        stack,
+        "HandleSubmitDataFunction",
+        {
+            ...lambdaOptions,
+            code: new aws_lambda.AssetCode("lib/lambda/handle_submit_data", {
+                bundling: bundlingOptions,
+            }),
+            environment: {
+                TABLE_NAME: rsvpTable.tableName,
+                POWERTOOLS_SERVICE_NAME: "handle-submit-data",
+                POWERTOOLS_LOG_LEVEL: "info",
+            },
+            memorySize: 1024,
+        }
+    );
+    rsvpTable.grantReadWriteData(handleSubmitDataFunction);
+
     const nameToGroupingSetIntegration = new apig_int.HttpLambdaIntegration(
         "nameToGroupingSetIntegration",
         nameToGroupingSetFunction
+    );
+    const handleSubmitDataIntegration = new apig_int.HttpLambdaIntegration(
+        "handleSubmitDataIntegration",
+        handleSubmitDataFunction
     );
 
     const rsvpManagementPublicApi = new apig.HttpApi(
@@ -77,6 +99,11 @@ export default function RsvpApi(
         integration: nameToGroupingSetIntegration,
         path: "/grouping",
         methods: [apig.HttpMethod.GET],
+    });
+    rsvpManagementPublicApi.addRoutes({
+        integration: handleSubmitDataIntegration,
+        path: "/submit",
+        methods: [apig.HttpMethod.POST],
     });
 
     new CfnOutput(stack, "RsvpManagementPublicApiUrl", {

@@ -12,12 +12,6 @@ from aws_lambda_powertools import Tracer, Logger
 tracer = Tracer()
 logger = Logger()
 
-
-s3 = boto3.client(
-    "s3",
-    config=Config(signature_version="s3v4"),
-    region_name=os.environ.get("AWS_REGION"),
-)
 dynamodb = boto3.resource("dynamodb").Table(os.environ.get("TABLE_NAME"))
 
 

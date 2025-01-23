@@ -51,8 +51,12 @@ function RSVPSection() {
     const handleGroupSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
-            // Mock API call - replace with actual endpoint
-            await axios.post("/api/invites/respond", groupData);
+            await axios.post(sessionStorage.getItem("rsvpApiUrl") + "/submit", {
+                members: groupData.members.map((member) => ({
+                    ...member,
+                    hasInitiallyResponded: true,
+                })),
+            } as GroupFormData);
             alert("Thank you for your RSVP!");
         } catch (error) {
             console.error("Error submitting RSVPs:", error);

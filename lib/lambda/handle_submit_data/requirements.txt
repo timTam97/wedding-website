@@ -1,0 +1,2 @@
+boto3==1.35.96
+aws-lambda-powertools[tracer]==3.4.0
