@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import axios from "axios";
+import "./RSVPSection.css";
 
 interface InviteeMember {
     dietary: string;
@@ -21,6 +22,11 @@ interface GroupFormData {
 
 function RSVPSection() {
     const [isInitialLookup, setIsInitialLookup] = useState(true);
+    const [isLoading, setIsLoading] = useState(false);
+    const [feedback, setFeedback] = useState<{
+        type: "success" | "error";
+        message: string;
+    } | null>(null);
     const [initialFormData, setInitialFormData] = useState<InitialFormData>({
         name: "",
     });
@@ -30,6 +36,8 @@ function RSVPSection() {
 
     const handleInitialLookup = async (e: React.FormEvent) => {
         e.preventDefault();
+        setIsLoading(true);
+        setFeedback(null);
         const normalisedName = initialFormData.name
             .toLowerCase()
             .replace(/[^a-z0-9]/g, "");
@@ -42,14 +50,20 @@ function RSVPSection() {
             setIsInitialLookup(false);
         } catch (error) {
             console.error("Error looking up invite:", error);
-            alert(
-                "Unable to find your invitation. Please check your name and try again."
-            );
+            setFeedback({
+                type: "error",
+                message:
+                    "Unable to find your invitation. Please check your name and try again.",
+            });
+        } finally {
+            setIsLoading(false);
         }
     };
 
     const handleGroupSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        setIsLoading(true);
+        setFeedback(null);
         try {
             await axios.post(sessionStorage.getItem("rsvpApiUrl") + "/submit", {
                 members: groupData.members.map((member) => ({
@@ -57,10 +71,18 @@ function RSVPSection() {
                     hasInitiallyResponded: true,
                 })),
             } as GroupFormData);
-            alert("Thank you for your RSVP!");
+            setFeedback({
+                type: "success",
+                message: "Thank you for your RSVP!",
+            });
         } catch (error) {
             console.error("Error submitting RSVPs:", error);
-            alert("Error submitting RSVPs. Please try again.");
+            setFeedback({
+                type: "error",
+                message: "Error submitting RSVPs. Please try again.",
+            });
+        } finally {
+            setIsLoading(false);
         }
     };
 
@@ -95,9 +117,18 @@ function RSVPSection() {
                             required
                         />
                     </div>
-                    <button type="submit" className="submit-btn">
-                        Find My Invitation
+                    <button
+                        type="submit"
+                        className="submit-btn"
+                        disabled={isLoading}
+                    >
+                        {isLoading ? "Searching..." : "Find My Invitation"}
                     </button>
+                    {feedback && (
+                        <div className={`feedback-message ${feedback.type}`}>
+                            {feedback.message}
+                        </div>
+                    )}
                 </motion.form>
             ) : (
                 <motion.form
@@ -168,9 +199,18 @@ function RSVPSection() {
                             </div>
                         </motion.div>
                     ))}
-                    <button type="submit" className="submit-btn">
-                        Submit Group RSVP
+                    <button
+                        type="submit"
+                        className={`submit-btn ${feedback?.type || ""}`}
+                        disabled={isLoading}
+                    >
+                        {isLoading ? "Submitting..." : "Save Responses"}
                     </button>
+                    {feedback && (
+                        <div className={`feedback-message ${feedback.type}`}>
+                            {feedback.message}
+                        </div>
+                    )}
                 </motion.form>
             )}
         </motion.section>
