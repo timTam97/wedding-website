@@ -93,7 +93,7 @@ function App() {
             >
                 <div className="section-content right-image">
                     <div className="section-text">
-                        <h2 style={{fontFamily: "'Parisienne'", fontSize: "2rem", fontWeight: "bold"}}>Our Special Day</h2>
+                        <h1 style={{fontFamily: "'Parisienne'", fontSize: "2rem", fontWeight: "bold"}}>Our Special Day</h1>
                         <br/>
                         <p>
                             After lots of planning, we would love for you to celebrate with us!

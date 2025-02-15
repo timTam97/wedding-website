@@ -31,7 +31,7 @@ export default function RsvpApi(
             },
         ],
         billing: ddb.Billing.onDemand(),
-        pointInTimeRecovery: true,
+        pointInTimeRecoverySpecification: { pointInTimeRecoveryEnabled: true },
         removalPolicy: RemovalPolicy.DESTROY,
     });
 

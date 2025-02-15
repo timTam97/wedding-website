@@ -49,7 +49,7 @@ function RSVPSection() {
         description: "Join us for our special day!",
         location:
             "Tatra Receptions, 1401-1403 Mount Dandenong Tourist Rd, Mount Dandenong VIC 3767",
-        startTime: "2025-09-25T11:00:00",
+        startTime: "2025-09-25T15:00:00",
         endTime: "2025-09-25T21:00:00",
     };
 

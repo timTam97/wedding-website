@@ -10,7 +10,7 @@ interface FAQItem {
 const faqs: FAQItem[] = [
     {
         question: "What time should I arrive?",
-        answer: "The ceremony will start at 11am sharp. We request that you arrive and take your seats 30 minutes early - at 10:30am."
+        answer: "The ceremony will start at 3pm sharp. We request that you arrive and take your seats 30 minutes early - at 2:30pm."
     },
     {
         question: "What's the dress code?",

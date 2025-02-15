@@ -11,17 +11,15 @@
     padding: 2rem;
     border-radius: 12px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); */
-        background: radial-gradient(
-            ellipse at center
-            rgba(255, 255, 255, 1) 0%,
-            rgba(255, 255, 255, 0.9) 70%,
-            rgba(255, 255, 255, 0) 100%
-        );
-        padding: 2rem;
-        border-radius: 12px;
-        /* Modify the box shadow to be more subtle */
-        /* box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); */
-    
+    background: radial-gradient(
+        ellipse at center rgba(255, 255, 255, 1) 0%,
+        rgba(255, 255, 255, 0.9) 70%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    padding: 2rem;
+    border-radius: 12px;
+    /* Modify the box shadow to be more subtle */
+    /* box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); */
 }
 
 .form-group {
@@ -116,7 +114,6 @@
     border: 1px solid #9ae6b4;
 }
 
-
 .calendar-buttons {
     display: flex;
     gap: 1rem;
@@ -128,57 +125,46 @@
 .calendar-btn {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    border: none;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
     border-radius: 4px;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    background-color: var(--primary-color);
-    color: white;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.calendar-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-.calendar-icon {
-    font-size: 1.2rem;
+    font-weight: 500;
+    background-color: transparent;
+    transition: all 0.3s ease;
 }
 
 .ios-btn {
-    background-color: #000000;
+    border: 2px solid #000000;
+    color: #000000;
+}
+
+.ios-btn:hover {
+    background-color: rgba(0, 0, 0, 0.1);
 }
 
 .google-btn {
-    background-color: #4285f4;
+    border: 2px solid #0062ff;
+    color: #0062ff;
 }
 
-@media (max-width: 768px) {
-    .calendar-buttons {
-        flex-direction: column;
-        padding: 0 1rem;
-    }
-    
-    .calendar-btn {
-        width: 100%;
-        justify-content: center;
-    }
+.google-btn:hover {
+    background-color: rgba(66, 133, 244, 0.1);
 }
 
+.calendar-icon {
+    font-size: 1.2em;
+}
 
 @media (max-width: 768px) {
     .rsvp-section {
         padding: 1rem;
     }
-    
+
     .rsvp-form {
         padding: 1.5rem;
     }
-    
+
     .member-form-section {
         padding: 1rem;
     }
