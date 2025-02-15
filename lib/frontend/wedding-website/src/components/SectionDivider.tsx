@@ -33,35 +33,35 @@ const SectionDivider: React.FC<SectionDividerProps> = ({
     }, [scrollY, lastScrollY]);
 
     useEffect(() => {
-        let animationFrameId: number;
-        let lastTime = performance.now();
+    //     let animationFrameId: number;
+    //     let lastTime = performance.now();
 
-        const animate = (currentTime: number) => {
-            const deltaTime = currentTime - lastTime;
-            const baseSpeed = 0.3;
-            const scrollSpeed = 1.2;
+    //     const animate = (currentTime: number) => {
+    //         const deltaTime = currentTime - lastTime;
+    //         const baseSpeed = 0.3;
+    //         const scrollSpeed = 1.2;
 
-            setPosition(prev => {
-                const speed = scrollY.getVelocity() !== 0
-                    ? (baseSpeed + scrollSpeed) * (deltaTime / 16.666)
-                    : baseSpeed * (deltaTime / 16.666);
+    //         setPosition(prev => {
+    //             const speed = scrollY.getVelocity() !== 0
+    //                 ? (baseSpeed + scrollSpeed) * (deltaTime / 16.666)
+    //                 : baseSpeed * (deltaTime / 16.666);
 
-                // Calculate new position and create seamless loop using modulo
-                let newPosition = scrollDirection === 'down' ? prev + speed : prev - speed;
-                newPosition = newPosition % -PATTERN_WIDTH;
+    //             // Calculate new position and create seamless loop using modulo
+    //             let newPosition = scrollDirection === 'down' ? prev + speed : prev - speed;
+    //             newPosition = newPosition % -PATTERN_WIDTH;
 
-                return newPosition;
-            });
+    //             return newPosition;
+    //         });
 
-            lastTime = currentTime;
-            animationFrameId = requestAnimationFrame(animate);
-        };
+    //         lastTime = currentTime;
+    //         animationFrameId = requestAnimationFrame(animate);
+    //     };
 
-        animationFrameId = requestAnimationFrame(animate);
+        //animationFrameId = requestAnimationFrame(animate);
 
-        return () => {
-            cancelAnimationFrame(animationFrameId);
-        };
+        // return () => {
+        //     cancelAnimationFrame(animationFrameId);
+        // };
     }, [scrollDirection, scrollY]);
 
     const renderDivider = () => {

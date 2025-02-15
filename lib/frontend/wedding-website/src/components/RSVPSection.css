@@ -5,10 +5,23 @@
 }
 
 .rsvp-form {
-    background: rgb(255, 255, 255);
+    /* background: rgb(238,174,202);
+    background: radial-gradient(circle, rgba(238,174,202,1) 0%, rgba(148,187,233,1) 100%);
+    /* background: rgb(255, 255, 255); 
     padding: 2rem;
     border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); */
+        background: radial-gradient(
+            ellipse at center
+            rgba(255, 255, 255, 1) 0%,
+            rgba(255, 255, 255, 0.9) 70%,
+            rgba(255, 255, 255, 0) 100%
+        );
+        padding: 2rem;
+        border-radius: 12px;
+        /* Modify the box shadow to be more subtle */
+        /* box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); */
+    
 }
 
 .form-group {

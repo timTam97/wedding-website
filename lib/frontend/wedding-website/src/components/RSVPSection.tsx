@@ -38,6 +38,8 @@ function RSVPSection() {
         e.preventDefault();
         setIsLoading(true);
         setFeedback(null);
+        // When you update this regex, update it in the admin site as well (in updateOrAddAttendee)
+        // It is VERY important that these are kept in sync
         const normalisedName = initialFormData.name
             .toLowerCase()
             .replace(/[^a-z0-9]/g, "");

@@ -17,7 +17,7 @@ The admin page is integrated with Auth0. Create an Auth0 project, and then creat
 
 Then, build the frontends:
 
--   In both `lib/frontend/public-site` and `lib/frontend/admin-portal`, run:
+-   In both `lib/frontend/wedding-website` and `lib/frontend/admin-portal`, run:
     -   `npm i`
     -   `npm run build`
 

@@ -114,11 +114,18 @@ const App: React.FC = () => {
             return;
         }
         try {
+            await deleteAttendee(attendee.normalisedFullName)
             const params = {
                 TableName: sessionStorage.getItem("tableName")!,
                 Item: {
                     fullName: { S: attendee.fullName },
-                    normalisedFullName: { S: attendee.normalisedFullName },
+                    // When you update this regex, update it in the public site as well (in RSVPSection.tsx)
+                    // It is VERY important that these are kept in sync
+                    normalisedFullName: {
+                        S: attendee.fullName
+                            .toLowerCase()
+                            .replace(/[^a-z0-9]/g, ""),
+                    },
                     isAttending: { BOOL: attendee.isAttending },
                     groupingId: { S: attendee.groupingId },
                     hasInitiallyResponded: {
@@ -226,7 +233,7 @@ const App: React.FC = () => {
                             mt: 1,
                         }}
                     >
-                        if anything breaks, idk
+                        if anything breaks, blame tim
                     </Box>
                 </Typography>
                 <Box mb={6}>

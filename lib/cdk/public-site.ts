@@ -36,7 +36,7 @@ export default function PublicWebsite(
             aws_s3_deployment.Source.jsonData("settings.json", {
                 rsvpApiUrl: rsvpApi.apiEndpoint,
             }),
-            aws_s3_deployment.Source.asset("lib/frontend/public-site/dist"),
+            aws_s3_deployment.Source.asset("lib/frontend/wedding-website/dist"),
         ],
         destinationBucket: publicSiteFrontendBucket,
     });

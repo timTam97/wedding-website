@@ -7,7 +7,7 @@ cdk.out
 
 .Python
 [Bb]in
-Lib
+# Lib
 [Ii]nclude
 [Ll]ib64
 [Ll]ocal

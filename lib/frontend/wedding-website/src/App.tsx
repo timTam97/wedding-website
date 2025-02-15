@@ -52,7 +52,7 @@ function App() {
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ delay: 0.5, duration: 0.8 }}
                     >
-                        Jonathan
+                        Edward
                     </motion.h1>
                     <motion.h2
                         className="title-divider"
@@ -68,7 +68,7 @@ function App() {
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ delay: 0.5, duration: 0.8 }}
                     >
-                        Elisabeth
+                        Eunice
                     </motion.h1>
                     <motion.p
                         className="date"
@@ -79,6 +79,14 @@ function App() {
                         SEPTEMBER 25, 2025{<br />}
                         {<br />}TATRA RECEPTIONS, MOUNT DANDENONG
                     </motion.p>
+                    <motion.h5
+                        className="title-name"
+                        initial={{ y: 20, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        transition={{ delay: 0.8, duration: 0.8 }}
+                    >
+                        Love bears all things, believes all things,{<br/>}hopes all things, endures all things. 1 Corinthians 13:7
+                    </motion.h5>
                 </div>
             </motion.header>
             <SectionDivider style="half-waves" color="#601806" />

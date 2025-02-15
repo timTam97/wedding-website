@@ -104,8 +104,27 @@
 }
 
 .hero-section {
-  background-image: url('/images/hero.jpg');
+  background: rgb(238,174,202);
+  /* background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab); */
+  background: radial-gradient(circle, rgba(238,174,202,1) 0%, rgba(148,187,233,1) 100%);
+  /* animation: gradient 15s ease infinite; */
+  /* background-size: 400% 400%; */
+
+
+  /* background-image: url('/images/hero.jpg'); */
   padding-top: 60px;
+
+}
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 .overlay-text {
@@ -153,6 +172,22 @@
     line-height: 1.8;
     
     font-size: 1.1rem;    /* Slightly larger than the location text */
+    letter-spacing: 2px;  /* Slightly less spacing for better readability */
+    margin-top: 2rem;     /* Creates separation from the location text */
+    color: #000000;
+}
+
+.location {
+  margin-top: 1rem;
+
+  text-transform: uppercase;
+    letter-spacing: 4px;  /* Creates dramatic spacing between letters */
+    color: #000000;       /* Pure black color */
+    margin: 1.5rem 0;     /* Adds vertical spacing */
+    font-weight: 300;     /* Light font weight for elegance */
+    line-height: 1.8;
+    
+    font-size: 0.9rem;    /* Slightly larger than the location text */
     letter-spacing: 2px;  /* Slightly less spacing for better readability */
     margin-top: 2rem;     /* Creates separation from the location text */
     color: #000000;
