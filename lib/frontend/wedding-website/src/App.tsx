@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import FAQSection from "./components/FAQSection";
 import "./App.css";
 import "./sections.css";
 import SectionDivider from "./components/SectionDivider";
@@ -70,13 +71,15 @@ function App() {
                         {<br />}TATRA RECEPTIONS,{<br />} MOUNT DANDENONG
                     </motion.p>
                     <motion.h5
-                        style={{ fontFamily: "'Parisienne'", fontSize: "1rem", fontWeight: "normal" }}
+                        style={{ fontFamily: "'Parisienne'", fontSize: "1.3rem", fontWeight: "normal" }}
                             initial={{ y: 20, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
                             transition={{ delay: 0.8, duration: 0.8 }}
                     >
-                        Love bears all things, believes all things,{<br />}hopes
-                        all things, endures all things.{<br />} 1 Corinthians 13:7
+                        {/* Love bears all things, believes all things,{<br />}hopes
+                        all things, endures all things.{<br />} 1 Corinthians 13:7 */}
+                        Love bears all things, believes all things, hopes
+                        all things, endures all things. 1 Corinthians 13:7
                     </motion.h5>
                 </div>
             </motion.header>
@@ -90,17 +93,20 @@ function App() {
             >
                 <div className="section-content right-image">
                     <div className="section-text">
-                        <h2>The Ceremony</h2>
+                        <h2 style={{fontFamily: "'Parisienne'", fontSize: "2rem", fontWeight: "bold"}}>Our Special Day</h2>
+                        <br/>
                         <p>
-                            In the beginning was the Word, and the Word was with
-                            God, and the Word was God. 2 He was in the beginning
-                            with God. 3 All things were made through him, and
-                            without him was not any thing made that was made. 4
-                            In him was life,[a] and the life was the light of
-                            men.
+                            After lots of planning, we would love for you to celebrate with us!
                         </p>
                     </div>
                     <img className="section-image" src="/images/ceremony.jpg" />
+                    <div className="section-text">
+                        {/* <h2 style={{fontFamily: "'Parisienne'", fontSize: "2rem", fontWeight: "bold"}}>Our Special Day</h2> */}
+                        {/* <br/> */}
+                        <p>
+                            After lots of planning, we would love for you to celebrate with us!
+                        </p>
+                    </div>
                 </div>
             </motion.section>
             <SectionDivider style="waves" color="#601806" />
@@ -131,30 +137,7 @@ function App() {
                 </div>
             </motion.section>
             <SectionDivider style="waves" color="#601806" />
-            <motion.section
-                className="photo-section memories"
-                variants={sectionVariants}
-                initial="visible"
-                whileInView="visible"
-                animate="visible"
-            >
-                <div className="section-content right-image">
-                    <div className="section-text">
-                        <h2>Our Story</h2>
-                        <p>The journey that brought us here</p>
-                        <br />
-                        <p>
-                            In the beginning was the Word, and the Word was with
-                            God, and the Word was God. 2 He was in the beginning
-                            with God. 3 All things were made through him, and
-                            without him was not any thing made that was made. 4
-                            In him was life,[a] and the life was the light of
-                            men.
-                        </p>
-                    </div>
-                    <img className="section-image" src="/images/memories.jpg" />
-                </div>
-            </motion.section>
+            <FAQSection />
             <SectionDivider style="waves" color="#601806" />
             <RSVPSection />
             <motion.div
@@ -164,11 +147,14 @@ function App() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
             >
-                <p>
+                {/* <p>
                     Built with ❤️ by Tim · Powered by AWS · Source available on{" "}
                     <a href="https://github.com/timTam97/wedding-website">
                         GitHub
                     </a>
+                </p> */}
+                <p>
+                    Built with ❤️ by Tim
                 </p>
             </motion.div>
         </div>

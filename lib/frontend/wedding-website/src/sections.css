@@ -7,7 +7,6 @@
 .photo-section {
   min-height: 100vh;
   display: flex;
-  background-color: #E1C4B7;
   position: relative;
   padding: 4rem 0;
 }
@@ -39,7 +38,7 @@
 
 .section-image {
   flex: 1;
-  height: 500px;
+  height: 250px;
   background-size: cover;
   background-position: center;
   border-radius: 12px;

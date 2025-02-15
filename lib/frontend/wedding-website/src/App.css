@@ -7,7 +7,7 @@
 .wedding-site {
   width: 100%;
   overflow-x: hidden;
-  background-color: #E1C4B7;
+  background-color: #F7CAC9;
 }
 
 .hero-section,
@@ -22,13 +22,9 @@
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
-  /* background-color: #dbbc23; Add this line to match the main background */
 
 }
 
-.ceremony {
-  background-color: brown;
-}
 
 /* MOBILE SECTION */
 @media screen and (max-width: 768px) {

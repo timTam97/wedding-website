@@ -47,7 +47,3 @@ body {
 .overlay-text {
   transition: transform 0.3s ease;
 }
-
-.overlay-text:hover {
-  transform: scale(1.02);
-}
