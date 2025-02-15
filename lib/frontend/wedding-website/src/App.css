@@ -4,24 +4,6 @@
   box-sizing: border-box;
 }
 
-.beta-banner {
-  position: fixed;
-  top: 10px;
-  left: 0;
-  right: 0;
-  margin-left: auto;
-  margin-right: auto;
-  width: 50%;
-  background-color: rgba(188, 86, 86, 0.8);
-  color: white;
-  text-align: center;
-  padding: 8px 16px;
-  z-index: 1000;
-  font-size: 0.9rem;
-  border-radius: 20px;
-  /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); */
-}
-
 .wedding-site {
   width: 100%;
   overflow-x: hidden;
@@ -63,10 +45,6 @@
 
   .beta-banner {
     width: 90%;
-  }
-
-  .overlay-text {
-    max-width: 85%;
   }
 
   .site-footer {
@@ -112,7 +90,7 @@
 
 
   /* background-image: url('/images/hero.jpg'); */
-  padding-top: 60px;
+  /* padding-top: 60px; */
 
 }
 @keyframes gradient {
@@ -129,9 +107,10 @@
 
 .overlay-text {
   background-color: rgba(255, 255, 255, 0.8);
-  padding: 2rem 4rem;
+  padding: 2rem 2rem;
   border-radius: 8px;
   text-align: center;
+  max-width: 85%;
 }
 
 .overlay-text h1 {

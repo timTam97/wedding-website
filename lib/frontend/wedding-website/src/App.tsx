@@ -31,16 +31,6 @@ function App() {
 
     return (
         <div className="wedding-site">
-            <motion.div
-                className="beta-banner"
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-            >
-                This site is currently under active development. Expect things
-                to break 🙂
-            </motion.div>
-
             <motion.header className="hero-section">
                 <div className="overlay-text">
                     {/* <h1 className="title-name">Jonathan</h1>
@@ -77,15 +67,16 @@ function App() {
                         transition={{ delay: 0.8, duration: 0.8 }}
                     >
                         SEPTEMBER 25, 2025{<br />}
-                        {<br />}TATRA RECEPTIONS, MOUNT DANDENONG
+                        {<br />}TATRA RECEPTIONS,{<br />} MOUNT DANDENONG
                     </motion.p>
                     <motion.h5
-                        className="title-name"
-                        initial={{ y: 20, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ delay: 0.8, duration: 0.8 }}
+                        style={{ fontFamily: "'Parisienne'", fontSize: "1rem", fontWeight: "normal" }}
+                            initial={{ y: 20, opacity: 0 }}
+                            animate={{ y: 0, opacity: 1 }}
+                            transition={{ delay: 0.8, duration: 0.8 }}
                     >
-                        Love bears all things, believes all things,{<br/>}hopes all things, endures all things. 1 Corinthians 13:7
+                        Love bears all things, believes all things,{<br />}hopes
+                        all things, endures all things.{<br />} 1 Corinthians 13:7
                     </motion.h5>
                 </div>
             </motion.header>
