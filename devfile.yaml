@@ -1,0 +1,20 @@
+schemaVersion: 2.0.0
+metadata:
+  name: wedding-site
+components:
+  - name: dev
+    container:
+      image: public.ecr.aws/aws-mde/universal-image:latest
+commands:
+  - id: install
+    exec:
+      component: dev
+      commandLine: "npm install && cd lib/frontend/admin-portal && npm install && cd ../wedding-website && npm install && cd ../../lambda/handle_submit_data && pip install -r requirements.txt && cd ../name_to_grouping_set && pip install -r requirements.txt"
+  - id: build
+    exec:
+      component: dev
+      commandLine: "npm run build && cd lib/frontend/admin-portal && npm run build && cd ../wedding-website && npm run build"
+  - id: test
+    exec:
+      component: dev
+      commandLine: "npm test"

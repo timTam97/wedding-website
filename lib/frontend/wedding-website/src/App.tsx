@@ -4,6 +4,7 @@ import "./App.css";
 import "./sections.css";
 import SectionDivider from "./components/SectionDivider";
 import RSVPSection from "./components/RSVPSection";
+import MapSection from "./components/MapSection";
 import { useEffect } from "react";
 import axios from "axios";
 
@@ -39,7 +40,7 @@ function App() {
                     <h1 className="title-name">Elisabeth</h1> */}
                     <motion.h1
                         className="title-name"
-                        initial={{ y: -50, opacity: 0 }}
+                        initial={{ y: 50, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ delay: 0.5, duration: 0.8 }}
                     >
@@ -47,9 +48,9 @@ function App() {
                     </motion.h1>
                     <motion.h2
                         className="title-divider"
-                        initial={{ y: -50, opacity: 0 }}
+                        initial={{ y: 0, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
-                        transition={{ delay: 0.5, duration: 0.8 }}
+                        transition={{ delay: 0.5, duration: 1.4 }}
                     >
                         and
                     </motion.h2>
@@ -74,7 +75,7 @@ function App() {
                         style={{ fontFamily: "'Parisienne'", fontSize: "1.3rem", fontWeight: "normal" }}
                             initial={{ y: 20, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
-                            transition={{ delay: 0.8, duration: 0.8 }}
+                            transition={{ delay: 1.1, duration: 0.8 }}
                     >
                         {/* Love bears all things, believes all things,{<br />}hopes
                         all things, endures all things.{<br />} 1 Corinthians 13:7 */}
@@ -93,23 +94,23 @@ function App() {
             >
                 <div className="section-content right-image">
                     <div className="section-text">
-                        <h1 style={{fontFamily: "'Parisienne'", fontSize: "2rem", fontWeight: "bold"}}>Our Special Day</h1>
+                        <h2 style={{fontFamily: "'Parisienne'", fontSize: "2.1rem", fontWeight: "bold", color: "#601806"}}>Our Special Day</h2>
                         <br/>
                         <p>
                             After lots of planning, we would love for you to celebrate with us!
                         </p>
                     </div>
-                    <img className="section-image" src="/images/ceremony.jpg" />
+                    <img className="section-image" src="/images/people.avif" />
                     <div className="section-text">
-                        {/* <h2 style={{fontFamily: "'Parisienne'", fontSize: "2rem", fontWeight: "bold"}}>Our Special Day</h2> */}
-                        {/* <br/> */}
                         <p>
-                            After lots of planning, we would love for you to celebrate with us!
+                            Our wedding venue is Tatra Receptions in Mount Dandenong. Our ceremony will begin at <strong>3pm</strong> on <strong>Thursday 25th September, 2025 </strong>
+                            <br/><br/>
+                            The reception will follow. We are looking forward to seeing you there!
                         </p>
                     </div>
                 </div>
             </motion.section>
-            <SectionDivider style="waves" color="#601806" />
+            {/* <SectionDivider style="waves" color="#601806" />
             <motion.section
                 className="photo-section reception"
                 variants={sectionVariants}
@@ -135,7 +136,9 @@ function App() {
                         src="/images/reception.jpg"
                     />
                 </div>
-            </motion.section>
+            </motion.section> */}
+            <SectionDivider style="waves" color="#601806" />
+            <MapSection />
             <SectionDivider style="waves" color="#601806" />
             <FAQSection />
             <SectionDivider style="waves" color="#601806" />
