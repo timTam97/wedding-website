@@ -23,8 +23,52 @@ Then, build the frontends:
 
 Then, from the root directory run `cdk deploy`. You will need the CDK (`npm i -g aws-cdk`) and Docker installed.
 
-## RSVP API Reference (WIP)
+## Code Layout
+
+The codebase is organized into three main directories under `lib/`:
+
+-   `cdk/` contains AWS CDK infrastructure code that defines:
+
+    -   CloudFront distributions for both websites
+    -   S3 buckets for static hosting
+    -   API Gateway and Lambda functions
+    -   DynamoDB tables for storing RSVP data
+    -   Auth0 integration for the admin portal
+
+-   `frontend/` contains two React applications:
+
+    -   `wedding-website/`: The public-facing wedding website with RSVP functionality
+    -   `admin-portal/`: The authenticated admin interface for managing guest lists (integrated with Auth0)
+
+-   `lambda/` contains Python Lambda functions that power the RSVP API:
+    -   `name_to_grouping_set/`: Handles guest lookups
+    -   `handle_submit_data/`: Processes RSVP submissions
+
+## RSVP API Reference
 
 ### `/grouping`
 
-Takes one person's full name, and returns all the people that they are grouped with
+Takes one person's full name, and returns all the people that they are grouped with.
+
+**Query Parameters:**
+
+-   `normalisedFullName` (required): The normalized full name of the person to look up (ie. uppercase to lowercase, and remove all spaces and special characters)
+
+**Responses:**
+
+-   `200 Success`: Returns an object containing an array of people in the same group
+-   `404 Not Found`: Returns an empty array if no matching person is found
+-   `400 Bad Request`: Returns an error if normalisedFullName parameter is missing
+
+### `/submit`
+
+Handles submission of RSVP responses for one or more people.
+
+**Request Body:**
+
+-   `members`: Array of RSVP responses containing attendance and dietary information
+
+**Response:**
+
+-   `200 Success`: Confirms successful submission of RSVP data
+-   `400 Bad Request`: Returns an error if request body is missing or invalid
