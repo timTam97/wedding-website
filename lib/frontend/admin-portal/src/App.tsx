@@ -114,7 +114,7 @@ const App: React.FC = () => {
             return;
         }
         try {
-            await deleteAttendee(attendee.normalisedFullName)
+            await deleteAttendee(attendee.normalisedFullName);
             const params = {
                 TableName: sessionStorage.getItem("tableName")!,
                 Item: {
@@ -233,7 +233,8 @@ const App: React.FC = () => {
                             mt: 1,
                         }}
                     >
-                        if anything breaks, blame tim
+                        if anything breaks, blame tim. <br /> also, talk to tim
+                        if you want a CSV/Excel export of all this info.
                     </Box>
                 </Typography>
                 <Box mb={6}>

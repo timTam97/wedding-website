@@ -50,15 +50,7 @@ export const theme = createTheme({
     },
     components: {
         MuiPaper: {
-            styleOverrides: {
-                root: {
-                    borderRadius: 8,
-                    transition: "box-shadow 0.3s ease-in-out",
-                    "&:hover": {
-                        boxShadow: "0 8px 16px rgba(0,0,0,0.1)",
-                    },
-                },
-            },
+            styleOverrides: {},
         },
         MuiTableContainer: {
             styleOverrides: {
@@ -88,15 +80,7 @@ export const theme = createTheme({
             },
         },
         MuiTableRow: {
-            styleOverrides: {
-                root: {
-                    transition: "all 0.2s ease",
-                    "&:hover": {
-                        backgroundColor: "rgba(0, 0, 0, 0.04)",
-                        transform: "scale(1.002)",
-                    },
-                },
-            },
+            styleOverrides: {},
         },
         MuiTableCell: {
             styleOverrides: {
@@ -112,13 +96,6 @@ export const theme = createTheme({
                     textTransform: "none",
                     borderRadius: 8,
                     padding: "8px 16px",
-                    transition: "all 0.2s ease",
-                },
-                contained: {
-                    boxShadow: "none",
-                    "&:hover": {
-                        boxShadow: "0 4px 8px rgba(0,0,0,0.1)",
-                    },
                 },
             },
         },
@@ -126,12 +103,6 @@ export const theme = createTheme({
             styleOverrides: {
                 root: {
                     borderRadius: 12,
-                    boxShadow: "0 4px 12px rgba(0,0,0,0.05)",
-                    transition: "transform 0.2s ease, box-shadow 0.2s ease",
-                    "&:hover": {
-                        transform: "translateY(-4px)",
-                        boxShadow: "0 8px 24px rgba(0,0,0,0.1)",
-                    },
                 },
             },
         },
