@@ -5,28 +5,26 @@
 .divider-container {
     background-color: #F7CAC9;
     overflow: hidden;
+    padding: 16px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.divider-container.half-waves {
-    margin-top: -8px;
-}
-
-.divider-container.waves {
-    padding: 32px 0;
-}
-
-.divider-motion {
-    width: 150%;
-    margin-left: -25%;
-}
-
-.wave-element {
+.floral-divider {
+    display: flex;
+    justify-content: center;
     width: 100%;
+    max-width: 300px;
 }
+
 
 /* If you need any media queries, add them here */
 @media screen and (max-width: 768px) {
     .divider-container.waves {
         padding: 0px 0;
+    }
+    .divider-container.floral {
+        padding: 12px 0;
     }
 }

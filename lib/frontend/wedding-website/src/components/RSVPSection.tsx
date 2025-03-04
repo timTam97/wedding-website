@@ -1,7 +1,13 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import axios from "axios";
-import { AiOutlineApple } from "react-icons/ai";
+import {
+    AiOutlineApple,
+    AiOutlineEnvironment,
+    AiOutlineCalendar,
+    AiOutlineClockCircle,
+} from "react-icons/ai";
+
 import { FaGoogle } from "react-icons/fa";
 import "./RSVPSection.css";
 
@@ -189,7 +195,46 @@ function RSVPSection() {
             transition={{ duration: 0.8 }}
         >
             <h2>RSVP</h2>
-            <div className="calendar-buttons">
+            <div className="key-details">
+                <h3>Edward and Eunice's Wedding</h3>
+                <br />
+                <div className="key-details-item">
+                    <AiOutlineCalendar className="key-details-icon" />
+                    <span>Thursday 25th September 2025</span>
+                </div>
+                <div className="key-details-item">
+                    <AiOutlineClockCircle className="key-details-icon" />
+                    <span>3:00 PM - 9:00 PM</span>
+                </div>
+                <div className="key-details-item">
+                    <AiOutlineEnvironment className="key-details-icon" />
+                    <span>
+                        Tatra Receptions
+                        <br />
+                        1401-1403 Mount Dandenong Tourist Rd
+                        <br />
+                        Mount Dandenong VIC 3767
+                    </span>
+                </div>
+                <div className="calendar-buttons">
+                    <button
+                        className="calendar-btn ios-btn"
+                        onClick={() => generateICSFile(weddingDetails)}
+                    >
+                        <AiOutlineApple className="calendar-icon" />
+                        Add to iOS Calendar
+                    </button>
+                    <button
+                        className="calendar-btn google-btn"
+                        onClick={() => addToGoogleCalendar(weddingDetails)}
+                    >
+                        <FaGoogle className="calendar-icon" />
+                        Add to Google Calendar
+                    </button>
+                </div>
+            </div>
+
+            {/* <div className="calendar-buttons">
                 <button
                     className="calendar-btn ios-btn"
                     onClick={() => generateICSFile(weddingDetails)}
@@ -204,7 +249,7 @@ function RSVPSection() {
                     <FaGoogle className="calendar-icon" />
                     Add to Google Calendar
                 </button>
-            </div>
+            </div> */}
 
             {isInitialLookup ? (
                 <motion.form

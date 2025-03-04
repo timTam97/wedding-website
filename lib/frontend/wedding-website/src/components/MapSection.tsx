@@ -26,7 +26,11 @@ function MapSection() {
                 </div>
                 <div className="venue-info">
                     <h3>Tatra Receptions</h3>
-                    <p>1401-1403 Mount Dandenong Tourist Rd<br />Mount Dandenong VIC 3767</p>
+                    <p>
+                        1401-1403 Mount Dandenong Tourist Rd
+                        <br />
+                        Mount Dandenong VIC 3767
+                    </p>
                     <a
                         href="https://maps.google.com/?q=Tatra+Receptions+Mount+Dandenong"
                         target="_blank"

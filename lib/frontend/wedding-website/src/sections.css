@@ -4,13 +4,6 @@
     url("/fonts/daydream.ttf") format('truetype');
 }
 
-.photo-section {
-  min-height: 100vh;
-  display: flex;
-  position: relative;
-  padding: 4rem 0;
-}
-
 .section-content {
   display: flex;
   width: 100%;
