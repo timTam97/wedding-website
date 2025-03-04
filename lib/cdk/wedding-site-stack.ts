@@ -64,7 +64,8 @@ export class WeddingSiteStack extends cdk.Stack {
         const rsvpApi = RsvpApi(
             this,
             defaultLambdaOptions,
-            defaultPythonBundling
+            defaultPythonBundling,
+            domainName
         );
         PublicWebsite(
             this,

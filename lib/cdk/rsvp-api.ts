@@ -13,7 +13,8 @@ import { DefaultLambdaOptions } from "./wedding-site-stack";
 export default function RsvpApi(
     stack: Stack,
     lambdaOptions: DefaultLambdaOptions,
-    bundlingOptions: BundlingOptions
+    bundlingOptions: BundlingOptions,
+    domainName: string
 ): { rsvpApi: apig.HttpApi; rsvpTable: ddb.TableV2 } {
     // DynamoDB table for storing attendees, and RSVP responses
     const rsvpTable = new ddb.TableV2(stack, "RsvpTable", {
@@ -91,7 +92,10 @@ export default function RsvpApi(
                     apig.CorsHttpMethod.GET,
                     apig.CorsHttpMethod.POST,
                 ],
-                allowOrigins: ["*"],
+                allowOrigins: [
+                    `https://${domainName}`,
+                    "http://localhost:5173",
+                ],
             },
         }
     );
