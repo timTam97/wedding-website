@@ -78,17 +78,42 @@
 }
 
 .hero-section {
-  background: rgb(238,174,202);
+  /* background: rgb(238,174,202); */
   /* background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab); */
-  background: radial-gradient(circle, rgba(238,174,202,1) 0%, rgba(148,187,233,1) 100%);
+  /* background: radial-gradient(circle, rgba(238,174,202,1) 0%, rgba(148,187,233,1) 100%); */
   /* animation: gradient 15s ease infinite; */
   /* background-size: 400% 400%; */
 
 
-  /* background-image: url('/images/hero.jpg'); */
+  /* background-image: url('/images/peeps.jpg'); */
   /* padding-top: 60px; */
 
 }
+
+.hero-section {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url('/images/peeps.avif');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-color: rgba(0, 0, 0, 0.547); /* Adjust opacity as needed */
+  background-blend-mode: darken;
+}
+
+@media screen and (max-width: 768px) {
+  .hero-section {
+    min-height: 90vh;
+    background-attachment: scroll;
+    background-position: 90% center; /* This helps on mobile */
+  }
+}
+
 @keyframes gradient {
   0% {
     background-position: 0% 50%;
@@ -102,7 +127,7 @@
 }
 
 .overlay-text {
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0);
   padding: 2rem 2rem;
   border-radius: 8px;
   text-align: center;
@@ -112,7 +137,7 @@
 .overlay-text h1 {
   font-size: 3.5rem;
   margin-bottom: 1rem;
-  color: #000000;
+  color: #ffffff;
   font-family: Daydream;
   letter-spacing: 0.05em;
   line-height: 1.8; /* Adds more vertical spacing */
@@ -124,7 +149,7 @@
 .overlay-text h2 {
   font-size: 2.5rem;
   margin-bottom: 1rem;
-  color: #000000;
+  color: #ffffff;
   font-family: Daydream;
   letter-spacing: 0.05em;
   font-weight: lighter
@@ -141,7 +166,7 @@
   text-transform: uppercase;
     letter-spacing: 4px;  /* Creates dramatic spacing between letters */
     font-size: 0.9rem;    /* Smaller text size */
-    color: #000000;       /* Pure black color */
+    color: #ffffff;       /* Pure black color */
     margin: 1.5rem 0;     /* Adds vertical spacing */
     font-weight: 300;     /* Light font weight for elegance */
     line-height: 1.8;
@@ -149,7 +174,7 @@
     font-size: 1.1rem;    /* Slightly larger than the location text */
     letter-spacing: 2px;  /* Slightly less spacing for better readability */
     margin-top: 2rem;     /* Creates separation from the location text */
-    color: #000000;
+    color: #ffffff;
 }
 
 .location {
@@ -157,7 +182,7 @@
 
   text-transform: uppercase;
     letter-spacing: 4px;  /* Creates dramatic spacing between letters */
-    color: #000000;       /* Pure black color */
+    color: #ffffff;       /* Pure black color */
     margin: 1.5rem 0;     /* Adds vertical spacing */
     font-weight: 300;     /* Light font weight for elegance */
     line-height: 1.8;
@@ -165,7 +190,7 @@
     font-size: 0.9rem;    /* Slightly larger than the location text */
     letter-spacing: 2px;  /* Slightly less spacing for better readability */
     margin-top: 2rem;     /* Creates separation from the location text */
-    color: #000000;
+    color: #ffffff;
 }
 
 .rsvp-section {

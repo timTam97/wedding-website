@@ -63,14 +63,16 @@ function App() {
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ delay: 0.8, duration: 0.8 }}
                     >
-                        SEPTEMBER 25, 2025{<br />}
-                        {<br />}TATRA RECEPTIONS,{<br />} MOUNT DANDENONG
+                        SEPTEMBER 25, 2025
+                        {/* {<br />}TATRA RECEPTIONS,{<br />} MOUNT DANDENONG */}
                     </motion.p>
+                    <br/><br/>
                     <motion.h5
                         style={{
                             fontFamily: "'Parisienne'",
                             fontSize: "1.3rem",
                             fontWeight: "normal",
+                            color: "white"
                         }}
                         initial={{ y: 20, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
