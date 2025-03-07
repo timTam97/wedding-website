@@ -7,6 +7,7 @@ import {
     AiOutlineCalendar,
     AiOutlineClockCircle,
 } from "react-icons/ai";
+import { WiTime4 } from "react-icons/wi";
 
 import { FaGoogle } from "react-icons/fa";
 import "./RSVPSection.css";
@@ -56,7 +57,7 @@ function RSVPSection() {
         location:
             "Tatra Receptions, 1401-1403 Mount Dandenong Tourist Rd, Mount Dandenong VIC 3767",
         startTime: "2025-09-25T15:00:00",
-        endTime: "2025-09-25T21:00:00",
+        endTime: "2025-09-25T22:30:00",
     };
 
     const generateICSFile = (event: CalendarEvent) => {
@@ -204,7 +205,7 @@ function RSVPSection() {
                 </div>
                 <div className="key-details-item">
                     <AiOutlineClockCircle className="key-details-icon" />
-                    <span>3:00 PM - 9:00 PM</span>
+                    <span>3:00 PM - 10:30 PM</span>
                 </div>
                 <div className="key-details-item">
                     <AiOutlineEnvironment className="key-details-icon" />
@@ -234,22 +235,12 @@ function RSVPSection() {
                 </div>
             </div>
 
-            {/* <div className="calendar-buttons">
-                <button
-                    className="calendar-btn ios-btn"
-                    onClick={() => generateICSFile(weddingDetails)}
-                >
-                    <AiOutlineApple className="calendar-icon" />
-                    Add to iOS Calendar
-                </button>
-                <button
-                    className="calendar-btn google-btn"
-                    onClick={() => addToGoogleCalendar(weddingDetails)}
-                >
-                    <FaGoogle className="calendar-icon" />
-                    Add to Google Calendar
-                </button>
-            </div> */}
+            <div className="rsvp-note">
+                <WiTime4 />
+                <p>
+                    Please RSVP no later than <strong>August 15, 2025</strong>
+                </p>
+            </div>
 
             {isInitialLookup ? (
                 <motion.form
@@ -355,6 +346,11 @@ function RSVPSection() {
                             </div>
                         </motion.div>
                     ))}
+                    <div className="update-note">
+                        <span className="info-icon">ⓘ</span>
+                        You can return to this page to update your response at
+                        any time before the RSVP date
+                    </div>
                     <button
                         type="submit"
                         className={`submit-btn ${feedback?.type || ""}`}

@@ -66,13 +66,14 @@ function App() {
                         SEPTEMBER 25, 2025
                         {/* {<br />}TATRA RECEPTIONS,{<br />} MOUNT DANDENONG */}
                     </motion.p>
-                    <br/><br/>
+                    <br />
+                    <br />
                     <motion.h5
                         style={{
                             fontFamily: "'Parisienne'",
                             fontSize: "1.3rem",
                             fontWeight: "normal",
-                            color: "white"
+                            color: "white",
                         }}
                         initial={{ y: 20, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}

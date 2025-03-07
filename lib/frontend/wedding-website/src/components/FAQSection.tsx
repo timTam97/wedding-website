@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import ReactMarkdown from "react-markdown";
 import "./FAQSection.css";
 
 interface FAQItem {
@@ -10,28 +11,44 @@ interface FAQItem {
 const faqs: FAQItem[] = [
     {
         question: "What time should I arrive?",
-        answer: "The ceremony will start at 3pm sharp. We request that you arrive and take your seats 30 minutes early - at 2:30pm."
+        answer: "The ceremony will start at 3pm. We request that you arrive and take your seats 30 minutes early - at 2:30pm.",
     },
     {
         question: "What's the dress code?",
-        answer: "Pajamas"
+        answer: "Formal.",
+    },
+    {
+        question: "When do I need to RSVP by?",
+        answer: "Please RSVP no later than **August 15, 2025**.",
     },
     {
         question: "Is there parking available?",
-        answer: "Yes, there is ample free parking available at the venue. Follow the signs when you arrive."
+        answer: "Yes. There is free parking available at Tatra Receptions - follow the signs when you arrive.",
     },
     {
-        question: "Can I bring a plus one?",
-        answer: "Please refer to your invitation for details about guest attendance. If you're unsure, you can check using the RSVP form below."
+        question: "Where is the reception?",
+        answer: "Both the ceremony and reception are at Tatra Receptions.",
     },
     {
-        question: "Are children welcome?",
-        answer: "Due to venue restrictions, we can only accommodate children listed on the invitation. Please contact us if you have any questions."
+        question: "What are my accommodation options?",
+        answer: `There are multiple accommodation options close to the venue. Here's a few options to consider:
+            \n\n* **CountryPlace Hotel** - 5 minutes drive
+            \n\n* **York on Lilydale** - 10 minutes drive
+            \n\n* **Yering Gorge Cottages** - 15 minutes drive
+            \n\nAirbnbs are also available in the area.\n\nWe recommend booking early as rooms fill up quickly.`,
     },
     {
-        question: "Will the ceremony be outdoors?",
-        answer: "The ceremony will be held indoors, so weather won't be a concern. The venue is fully air-conditioned."
-    }
+        question: "What time does the reception end?",
+        answer: "The reception will end at 10:30pm.",
+    },
+    {
+        question: "Do you have a gift registry?",
+        answer: "No.",
+    },
+    {
+        question: "Is the ceremony indoors or outdoors?",
+        answer: "The ceremony and reception will be held indoors.",
+    },
 ];
 
 function FAQSection() {
@@ -56,11 +73,17 @@ function FAQSection() {
                         transition={{ delay: index * 0.1 }}
                     >
                         <button
-                            className={`faq-question ${openIndex === index ? 'active' : ''}`}
-                            onClick={() => setOpenIndex(openIndex === index ? null : index)}
+                            className={`faq-question ${
+                                openIndex === index ? "active" : ""
+                            }`}
+                            onClick={() =>
+                                setOpenIndex(openIndex === index ? null : index)
+                            }
                         >
                             {faq.question}
-                            <span className="faq-icon">{openIndex === index ? '−' : '+'}</span>
+                            <span className="faq-icon">
+                                {openIndex === index ? "−" : "+"}
+                            </span>
                         </button>
                         <AnimatePresence>
                             {openIndex === index && (
@@ -71,7 +94,7 @@ function FAQSection() {
                                     exit={{ height: 0, opacity: 0 }}
                                     transition={{ duration: 0 }}
                                 >
-                                    <p>{faq.answer}</p>
+                                    <ReactMarkdown>{faq.answer}</ReactMarkdown>
                                 </motion.div>
                             )}
                         </AnimatePresence>

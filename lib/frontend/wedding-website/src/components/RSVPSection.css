@@ -30,6 +30,31 @@
     /* box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); */
 }
 
+.update-note {
+    text-align: left;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.rsvp-note {
+    text-align: left;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: large;
+}
+
+.info-icon {
+    color: #666;  /* matches your submit button color */
+    font-size: 1.2rem;
+}
+
+
 .key-details {
     background-color: #dcb9b9;
     padding: 2rem;
