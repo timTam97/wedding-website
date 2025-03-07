@@ -5,6 +5,7 @@ import "./sections.css";
 import SectionDivider from "./components/SectionDivider";
 import RSVPSection from "./components/RSVPSection";
 import MapSection from "./components/MapSection";
+import CountdownTimer from "./components/CountdownTimer";
 import { useEffect } from "react";
 import axios from "axios";
 
@@ -108,6 +109,7 @@ function App() {
                             After lots of planning, we would love for you to
                             celebrate with us!
                         </p>
+                        <CountdownTimer targetDate="2025-09-25T15:00:00" />
                     </div>
                     <img className="section-image" src="/images/people.avif" />
                     <div className="section-text">

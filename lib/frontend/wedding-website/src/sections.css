@@ -11,7 +11,7 @@
   margin: 0 auto;
   padding: 0 2rem;
   align-items: center;
-  gap: 2rem;
+  gap: 0rem;
 }
 
 .section-content.right-image {
@@ -24,9 +24,15 @@
 
 .section-text {
   flex: 1;
-  padding: 2rem;
+  padding: 1rem;
   width: 100%;
   text-align: left;
+}
+@media (min-width: 769px) {
+  .section-text {
+    padding: 2rem;
+  }
+  /* Styles for non-mobile devices go here */
 }
 
 .section-image {
