@@ -174,7 +174,7 @@ function RSVPSection() {
             } as GroupFormData);
             setFeedback({
                 type: "success",
-                message: "Thank you for your RSVP!",
+                message: "Thank you for your response!",
             });
         } catch (error) {
             console.error("Error submitting RSVPs:", error);
@@ -348,8 +348,9 @@ function RSVPSection() {
                     ))}
                     <div className="update-note">
                         <span className="info-icon">ⓘ</span>
-                        You can return to this page to update your response at
-                        any time before the RSVP date
+                        No worries if you can't respond for everyone right now!
+                        You can save your current responses now and update them
+                        at any time before the RSVP date.
                     </div>
                     <button
                         type="submit"

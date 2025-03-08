@@ -109,7 +109,7 @@ function App() {
                             After lots of planning, we would love for you to
                             celebrate with us!
                         </p>
-                        <CountdownTimer targetDate="2025-09-25T15:00:00" />
+                        <CountdownTimer targetDate="2025-09-25T15:00:00+10:00" />
                     </div>
                     <img className="section-image" src="/images/people.avif" />
                     <div className="section-text">

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import "./CountdownTimer.css";
 
 interface CountdownTimerProps {
-    targetDate: string; // Format: "YYYY-MM-DD"
+    targetDate: string; // ISO8601
 }
 
 const CountdownTimer: React.FC<CountdownTimerProps> = ({ targetDate }) => {
@@ -28,10 +28,8 @@ const CountdownTimer: React.FC<CountdownTimerProps> = ({ targetDate }) => {
                 });
             }
         };
-
         calculateTimeLeft();
         const timer = setInterval(calculateTimeLeft, 1000);
-
         return () => clearInterval(timer);
     }, [targetDate]);
 
