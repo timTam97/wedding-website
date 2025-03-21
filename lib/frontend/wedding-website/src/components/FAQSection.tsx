@@ -43,7 +43,8 @@ const faqs: FAQItem[] = [
     },
     {
         question: "Do you have a gift registry?",
-        answer: "No.",
+        answer: `No, we do not. Your presence is a gift already, but if you wish to honour us with a gift, 
+                there will be a wishing well available at the reception.`,
     },
     {
         question: "Is the ceremony indoors or outdoors?",
