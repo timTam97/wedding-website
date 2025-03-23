@@ -139,12 +139,6 @@ function App() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
             >
-                {/* <p>
-                    Built with ❤️ by Tim · Powered by AWS · Source available on{" "}
-                    <a href="https://github.com/timTam97/wedding-website">
-                        GitHub
-                    </a>
-                </p> */}
                 <p>Built with ❤️ by Tim</p>
             </motion.div>
         </div>

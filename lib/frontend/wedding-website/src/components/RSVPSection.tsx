@@ -147,7 +147,16 @@ function RSVPSection() {
                 sessionStorage.getItem("rsvpApiUrl") + "/grouping",
                 { params: { normalisedFullName: normalisedName } }
             );
-            setGroupData({ members: response.data.people });
+            const sortedMembers = [...response.data.people].sort((a, b) => {
+                if (a.normalisedFullName === normalisedName) {
+                    return -1;
+                }
+                if (b.normalisedFullName === normalisedName) {
+                    return 1;
+                }
+                return a.normalisedFullName.localeCompare(b.normalisedFullName);
+            });
+            setGroupData({ members: sortedMembers });
             setIsInitialLookup(false);
         } catch (error) {
             console.error("Error looking up invite:", error);
