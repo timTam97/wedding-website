@@ -10,20 +10,21 @@
     "watch": "tsc -w",
     "test": "jest",
     "cdk": "cdk",
-    "build-and-deploy": "npm run build-all && cdk deploy --all"
+    "build-and-deploy": "npm run build-all && cdk deploy --all",
+    "build-and-diff": "npm run build-all && cdk diff"
   },
   "devDependencies": {
     "@types/jest": "^29.5.14",
-    "@types/node": "22.13.9",
-    "aws-cdk": "2.1002.0",
+    "@types/node": "22.13.11",
+    "aws-cdk": "2.1005.0",
     "jest": "^29.7.0",
     "ts-jest": "^29.2.6",
     "ts-node": "^10.9.2",
     "typescript": "~5.8.2"
   },
   "dependencies": {
-    "@aws-cdk/aws-cognito-identitypool-alpha": "^2.182.0-alpha.0",
-    "aws-cdk-lib": "2.182.0",
+    "@aws-cdk/aws-cognito-identitypool-alpha": "^2.185.0-alpha.0",
+    "aws-cdk-lib": "2.185.0",
     "constructs": "^10.4.2"
   }
 }
