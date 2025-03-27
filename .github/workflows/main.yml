@@ -25,4 +25,7 @@ jobs:
     - run: npm ci
     - run: npm i -g aws-cdk
     - run: mkdir cdk.out
+    - run: touch lib/frontend/wedding-website/public/settings.json
+    - run: touch lib/frontend/admin-portal/public/settings.json
     - run: npm run build-all
+    - run: cdk synth
