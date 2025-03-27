@@ -12,9 +12,8 @@ import {
     aws_dynamodb as ddb,
     aws_certificatemanager as acm,
     aws_route53 as r53,
+    aws_cognito_identitypool as identity
 } from "aws-cdk-lib";
-
-import { IdentityPool } from "@aws-cdk/aws-cognito-identitypool-alpha";
 
 export default function AdminPortal(
     stack: Stack,
@@ -37,7 +36,7 @@ export default function AdminPortal(
         }
     );
 
-    const idp = new IdentityPool(stack, "Auth0IdentityPool", {
+    const idp = new identity.IdentityPool(stack, "Auth0IdentityPool", {
         authenticationProviders: {
             openIdConnectProviders: [auth0OidcProvider],
         },
