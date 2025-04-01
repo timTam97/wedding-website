@@ -1,56 +1,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import ReactMarkdown from "react-markdown";
+import { FiExternalLink } from "react-icons/fi";
 import "./FAQSection.css";
-
-interface FAQItem {
-    question: string;
-    answer: string;
-}
-
-const faqs: FAQItem[] = [
-    {
-        question: "What time should I arrive?",
-        answer: "The ceremony will start at 3pm. We request that you arrive and take your seats 30 minutes early - at 2:30pm.",
-    },
-    {
-        question: "What's the dress code?",
-        answer: "Formal.",
-    },
-    {
-        question: "When do I need to RSVP by?",
-        answer: "Please RSVP no later than **August 15, 2025**.",
-    },
-    {
-        question: "Is there parking available?",
-        answer: "Yes. There is free parking available at Tatra Receptions - follow the signs when you arrive.",
-    },
-    {
-        question: "Where is the reception?",
-        answer: "Both the ceremony and reception are at Tatra Receptions.",
-    },
-    {
-        question: "What are my accommodation options?",
-        answer: `There are multiple accommodation options close to the venue. Here's a few options to consider:
-            \n\n* **CountryPlace Hotel** - 5 minutes drive
-            \n\n* **York on Lilydale** - 10 minutes drive
-            \n\n* **Yering Gorge Cottages** - 15 minutes drive
-            \n\nAirbnbs are also available in the area.\n\nWe recommend booking early as rooms fill up quickly.`,
-    },
-    {
-        question: "What time does the reception end?",
-        answer: "The reception will end at 10:30pm.",
-    },
-    {
-        question: "Do you have a gift registry?",
-        answer: `No, we do not. Your presence is a gift already, but if you wish to honour us with a gift, 
-                there will be a wishing well available at the reception.`,
-    },
-    {
-        question: "Is the ceremony indoors or outdoors?",
-        answer: "The ceremony and reception will be held indoors.",
-    },
-];
+import { faqs } from "./faqData";
 
 function FAQSection() {
     const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -95,7 +48,31 @@ function FAQSection() {
                                     exit={{ height: 0, opacity: 0 }}
                                     transition={{ duration: 0 }}
                                 >
-                                    <ReactMarkdown>{faq.answer}</ReactMarkdown>
+                                    <ReactMarkdown
+                                        components={{
+                                            a: ({
+                                                node,
+                                                children,
+                                                ...props
+                                            }) => (
+                                                <a
+                                                    {...props}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    {children}
+                                                    <FiExternalLink
+                                                        style={{
+                                                            marginLeft: "4px",
+                                                            display: "inline",
+                                                        }}
+                                                    />
+                                                </a>
+                                            ),
+                                        }}
+                                    >
+                                        {faq.answer}
+                                    </ReactMarkdown>
                                 </motion.div>
                             )}
                         </AnimatePresence>
