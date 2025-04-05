@@ -9,7 +9,6 @@ import {
     TableHead,
     TableRow,
     TextField,
-    Checkbox,
     Box,
     Alert,
     Paper,
@@ -20,6 +19,8 @@ import {
     DialogActions,
     Button,
     Tooltip,
+    Select,
+    MenuItem,
 } from "@mui/material";
 import {
     Edit as EditIcon,
@@ -51,7 +52,7 @@ export const AttendeeList: React.FC<AttendeeListProps> = ({
 
     const handleEdit = (attendee: AttendeeItem): void => {
         setEditingId(attendee.normalisedFullName);
-        setEditValues(attendee);
+        setEditValues({ ...attendee });
     };
 
     const handleSave = async (attendee: AttendeeItem): Promise<void> => {
@@ -79,21 +80,25 @@ export const AttendeeList: React.FC<AttendeeListProps> = ({
     const renderCell = (attendee: AttendeeItem, field: keyof AttendeeItem) => {
         const isEditing = editingId === attendee.normalisedFullName;
 
-        if (typeof attendee[field] === "boolean") {
+        if (typeof attendee[field] === "number") {
             if (isEditing) {
                 return (
                     <TableCell>
-                        <Checkbox
-                            checked={editValues[field] as boolean}
-                            onChange={() =>
+                        <Select
+                            size="small"
+                            fullWidth
+                            value={editValues[field] ?? attendee[field]}
+                            onChange={(e) =>
                                 setEditValues({
                                     ...editValues,
-                                    [field]: !editValues[field],
+                                    [field]: Number(e.target.value),
                                 })
                             }
-                            color="primary"
-                            disabled={field === "hasInitiallyResponded"}
-                        />
+                        >
+                            <MenuItem value={0}>No Response</MenuItem>
+                            <MenuItem value={1}>Attending</MenuItem>
+                            <MenuItem value={2}>Not Attending</MenuItem>
+                        </Select>
                     </TableCell>
                 );
             }
@@ -105,30 +110,27 @@ export const AttendeeList: React.FC<AttendeeListProps> = ({
                             minWidth: "max-content",
                         }}
                         icon={
-                            !attendee["hasInitiallyResponded"] &&
-                            field === "isAttending" ? (
+                            attendee[field] === 0 ? (
                                 <InfoOutlinedIcon fontSize="inherit" />
-                            ) : attendee[field] ? (
+                            ) : attendee[field] === 1 ? (
                                 <CheckIcon fontSize="inherit" />
                             ) : (
                                 <ClearIcon fontSize="inherit" />
                             )
                         }
                         severity={
-                            !attendee["hasInitiallyResponded"] &&
-                            field === "isAttending"
+                            attendee[field] === 0
                                 ? "info"
-                                : attendee[field]
+                                : attendee[field] === 1
                                 ? "success"
                                 : "error"
                         }
                     >
-                        {!attendee["hasInitiallyResponded"] &&
-                        field === "isAttending"
-                            ? "Has not responded"
-                            : attendee[field]
-                            ? "Yes"
-                            : "No"}
+                        {attendee[field] === 0
+                            ? "No Response"
+                            : attendee[field] === 1
+                            ? "Attending"
+                            : "Not Attending"}
                     </Alert>
                 </TableCell>
             );
@@ -189,7 +191,6 @@ export const AttendeeList: React.FC<AttendeeListProps> = ({
                             </TableCell>
                             <TableCell>Group ID</TableCell>
                             <TableCell>RSVP Status</TableCell>
-                            <TableCell>Initial Response?</TableCell>
                             <TableCell>Dietary</TableCell>
                             <TableCell align="right">Actions</TableCell>
                         </TableRow>
@@ -200,8 +201,7 @@ export const AttendeeList: React.FC<AttendeeListProps> = ({
                                 {renderCell(attendee, "fullName")}
                                 {renderCell(attendee, "normalisedFullName")}
                                 {renderCell(attendee, "groupingId")}
-                                {renderCell(attendee, "isAttending")}
-                                {renderCell(attendee, "hasInitiallyResponded")}
+                                {renderCell(attendee, "responseCode")}
                                 {renderCell(attendee, "dietary")}
                                 <TableCell align="right">
                                     {editingId ===

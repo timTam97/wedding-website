@@ -3,19 +3,21 @@ import { LoadingButton } from "@mui/lab";
 import {
     Typography,
     TextField,
-    Checkbox,
-    FormControlLabel,
     Alert,
     Card,
     CardContent,
+    FormControl,
+    InputLabel,
+    Select,
+    MenuItem,
 } from "@mui/material";
-import { AttendeeItem, AddAttendeeFormProps } from "../types/attendee";
+import { AddAttendeeFormProps } from "../types/attendee";
 
 export const AddAttendeeForm: React.FC<AddAttendeeFormProps> = ({ onAdd }) => {
     const [fullName, setName] = useState("");
     const [groupId, setGroupId] = useState("");
     const [dietary, setDietary] = useState("");
-    const [isAttending, setIsAttending] = useState(false);
+    const [responseCode, setResponseCode] = useState<0 | 1 | 2>(0);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     interface FeedbackState {
@@ -33,8 +35,7 @@ export const AddAttendeeForm: React.FC<AddAttendeeFormProps> = ({ onAdd }) => {
                 normalisedFullName: fullName
                     .toLowerCase()
                     .replace(/[^a-z0-9]/g, ""),
-                isAttending,
-                hasInitiallyResponded: false,
+                responseCode: responseCode,
                 groupingId: groupId || fullName.split(" ")[0].toLowerCase(),
                 dietary: dietary || "",
             });
@@ -45,7 +46,7 @@ export const AddAttendeeForm: React.FC<AddAttendeeFormProps> = ({ onAdd }) => {
             setName("");
             setGroupId("");
             setDietary("");
-            setIsAttending(true);
+            setResponseCode(0);
         } catch (error) {
             setFeedback({
                 type: "error",
@@ -115,19 +116,20 @@ export const AddAttendeeForm: React.FC<AddAttendeeFormProps> = ({ onAdd }) => {
                     rows={2}
                     placeholder="Any special dietary requirements?"
                 />
-                <FormControlLabel
-                    control={
-                        <Checkbox
-                            checked={isAttending}
-                            onChange={(
-                                e: React.ChangeEvent<HTMLInputElement>
-                            ) => setIsAttending(e.target.checked)}
-                            color="primary"
-                        />
-                    }
-                    label="Mark as attending?"
-                    sx={{ my: 2, display: "block" }}
-                />
+                <FormControl fullWidth margin="normal">
+                    <InputLabel>RSVP Status</InputLabel>
+                    <Select
+                        value={responseCode}
+                        onChange={(e) =>
+                            setResponseCode(e.target.value as 0 | 1 | 2)
+                        }
+                        label="RSVP Status"
+                    >
+                        <MenuItem value={0}>No Response</MenuItem>
+                        <MenuItem value={1}>Attending</MenuItem>
+                        <MenuItem value={2}>Not Attending</MenuItem>
+                    </Select>
+                </FormControl>
                 <LoadingButton
                     type="submit"
                     variant="contained"

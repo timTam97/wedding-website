@@ -14,9 +14,8 @@ import "./RSVPSection.css";
 
 interface InviteeMember {
     dietary: string;
-    isAttending: boolean;
+    responseCode: 0 | 1 | 2;
     fullName: string;
-    hasInitiallyResponded: boolean;
     normalisedFullName: string;
     groupingId: string;
 }
@@ -308,25 +307,31 @@ function RSVPSection() {
                                 </label>
                                 <select
                                     id={`attending-${index}`}
-                                    value={member.isAttending ? "yes" : "no"}
+                                    value={member.responseCode}
                                     onChange={(e) => {
                                         const updatedMembers = [
                                             ...groupData.members,
                                         ];
                                         updatedMembers[index] = {
                                             ...member,
-                                            isAttending:
-                                                e.target.value === "yes",
+                                            responseCode: Number(
+                                                e.target.value
+                                            ) as 0 | 1 | 2,
                                         };
                                         setGroupData({
                                             members: updatedMembers,
                                         });
                                     }}
                                 >
-                                    <option value="yes">
+                                    {member.responseCode === 0 && (
+                                        <option value={0} disabled>
+                                            Please select...
+                                        </option>
+                                    )}
+                                    <option value={1}>
                                         Yes, I'll be there!
                                     </option>
-                                    <option value="no">
+                                    <option value={2}>
                                         Sorry, I can't make it
                                     </option>
                                 </select>

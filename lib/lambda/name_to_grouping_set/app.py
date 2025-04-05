@@ -8,11 +8,18 @@ import boto3
 import json
 from botocore.client import Config
 from aws_lambda_powertools import Tracer, Logger
+from decimal import Decimal
 
 tracer = Tracer()
 logger = Logger()
 
 dynamodb = boto3.resource("dynamodb").Table(os.environ.get("TABLE_NAME"))
+
+class DecimalEncoder(json.JSONEncoder):
+    def default(self, obj):
+        if isinstance(obj, Decimal):
+            return int(obj) if obj % 1 == 0 else float(obj)
+        return super(DecimalEncoder, self).default(obj)
 
 
 @tracer.capture_lambda_handler
@@ -47,11 +54,11 @@ def handler(event, _):
     if "Items" not in res:
         return {
             "statusCode": 200,
-            "body": json.dumps({"people": [response["Item"]]}),
+            "body": json.dumps({"people": [response["Item"]]}, cls=DecimalEncoder),
         }
 
     # Always >=2 items
     return {
         "statusCode": 200,
-        "body": json.dumps({"people": res["Items"]}),
+        "body": json.dumps({"people": res["Items"]}, cls=DecimalEncoder),
     }

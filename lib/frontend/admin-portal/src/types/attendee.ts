@@ -2,8 +2,11 @@ export interface AttendeeItem {
     normalisedFullName: string;
     fullName: string;
     groupingId: string;
-    hasInitiallyResponded: boolean;
-    isAttending: boolean;
+
+    // 0 - no response
+    // 1 - attending
+    // 2 - not attending
+    responseCode: 0 | 1 | 2;
     dietary: string;
 }
 

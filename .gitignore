@@ -18,3 +18,4 @@ pip-selfcheck.json
 lib/frontend/admin-portal/.env
 lib/frontend/**/settings.json
 lib/lambda/**/lib
+lib/lambda/bridging_ddb/*

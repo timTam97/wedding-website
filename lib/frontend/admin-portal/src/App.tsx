@@ -85,17 +85,22 @@ const App: React.FC = () => {
             );
             if (result.Items) {
                 setAttendees(
-                    result.Items.map((item) => ({
-                        normalisedFullName: item.normalisedFullName.S ?? "NA",
-                        fullName: item.fullName.S ?? "",
-                        isAttending: item.isAttending.BOOL ?? false,
-                        groupingId: item.groupingId.S ?? "NA",
-                        hasInitiallyResponded:
-                            item.hasInitiallyResponded.BOOL ?? false,
-                        dietary:
-                            item.dietary.S ?? // @TODO EMPTY STRING CHECK PLSSS
-                            "No specified dietary requirements",
-                    }))
+                    result.Items.map((item) => {
+                        console.log(item);
+                        return {
+                            normalisedFullName:
+                                item.normalisedFullName.S ?? "NA",
+                            fullName: item.fullName.S ?? "",
+                            responseCode: parseInt(item.responseCode.N!) as
+                                | 0
+                                | 1
+                                | 2,
+                            groupingId: item.groupingId.S ?? "NA",
+                            dietary:
+                                item.dietary.S ?? // @TODO EMPTY STRING CHECK PLSSS
+                                "No specified dietary requirements",
+                        };
+                    })
                 );
             }
             setLoading(false);
@@ -126,13 +131,8 @@ const App: React.FC = () => {
                             .toLowerCase()
                             .replace(/[^a-z0-9]/g, ""),
                     },
-                    isAttending: { BOOL: attendee.isAttending },
+                    responseCode: { N: attendee.responseCode.toString() },
                     groupingId: { S: attendee.groupingId },
-                    hasInitiallyResponded: {
-                        BOOL: attendee.isAttending
-                            ? true
-                            : attendee.hasInitiallyResponded,
-                    },
                     dietary: { S: attendee.dietary },
                 },
             };
@@ -186,12 +186,12 @@ const App: React.FC = () => {
             </StyledContainer>
         );
 
-    const attending = attendees.filter((a) => a.isAttending);
+    const attending = attendees.filter((a) => a.responseCode === 1);
     const notAttending = attendees.filter(
-        (a) => !a.isAttending && a.hasInitiallyResponded
+        (a) => a.responseCode === 2
     );
     const notResponded = attendees.filter(
-        (a) => !a.hasInitiallyResponded && !a.isAttending
+        (a) => a.responseCode === 0
     );
 
     return (
