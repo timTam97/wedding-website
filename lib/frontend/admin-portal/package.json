@@ -5,8 +5,8 @@
   "type": "module",
   "dependencies": {
     "@auth0/auth0-react": "^2.3.0",
-    "@aws-sdk/client-dynamodb": "^3.782.0",
-    "@aws-sdk/credential-providers": "^3.782.0",
+    "@aws-sdk/client-dynamodb": "^3.788.0",
+    "@aws-sdk/credential-providers": "^3.787.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
     "@mui/icons-material": "^5.17.1",
@@ -25,7 +25,7 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.19",
     "typescript": "~5.8.3",
-    "typescript-eslint": "^8.29.0",
+    "typescript-eslint": "^8.29.1",
     "vite": "^6.2.6"
   },
   "scripts": {
