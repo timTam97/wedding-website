@@ -7,7 +7,15 @@ import {
 } from "@aws-sdk/client-dynamodb";
 import { fromCognitoIdentityPool } from "@aws-sdk/credential-providers";
 import axios from "axios";
-import { Box, CircularProgress, Alert, Typography } from "@mui/material";
+import {
+    Box,
+    CircularProgress,
+    Alert,
+    Typography,
+    Button,
+} from "@mui/material";
+import FileDownloadIcon from "@mui/icons-material/FileDownload";
+import * as XLSX from "xlsx";
 import { AttendeeList } from "./components/AttendeeList";
 import { AddAttendeeForm } from "./components/AddAttendeeForm";
 import { StyledContainer } from "./components/StyledContainer";
@@ -166,6 +174,82 @@ const App: React.FC = () => {
         }
     };
 
+    const handleExportToExcel = () => {
+        try {
+            const allAttendees = [...attendees];
+            const workbookData = allAttendees.map((attendee) => ({
+                "Full Name": attendee.fullName,
+                "RSVP Status":
+                    attendee.responseCode === 0
+                        ? "No Response"
+                        : attendee.responseCode === 1
+                        ? "Attending"
+                        : "Not Attending",
+                "Group ID": attendee.groupingId,
+                "Dietary Requirements": attendee.dietary,
+                "Normalized Name": attendee.normalisedFullName,
+            }));
+            const wb = XLSX.utils.book_new();
+
+            // Sheet 1: All attendees
+            const allSheet = XLSX.utils.json_to_sheet(workbookData);
+            XLSX.utils.book_append_sheet(wb, allSheet, "All Attendees");
+
+            // Sheet 2: Attending
+            if (attending.length > 0) {
+                const attendingData = attending.map((att) => ({
+                    "Full Name": att.fullName,
+                    "Group ID": att.groupingId,
+                    "Dietary Requirements": att.dietary,
+                    "Normalized Name": att.normalisedFullName,
+                }));
+                const attendingSheet = XLSX.utils.json_to_sheet(attendingData);
+                XLSX.utils.book_append_sheet(wb, attendingSheet, "Attending");
+            }
+
+            // Sheet 3: Not Attending
+            if (notAttending.length > 0) {
+                const notAttendingData = notAttending.map((att) => ({
+                    "Full Name": att.fullName,
+                    "Group ID": att.groupingId,
+                    "Normalized Name": att.normalisedFullName,
+                }));
+                const notAttendingSheet =
+                    XLSX.utils.json_to_sheet(notAttendingData);
+                XLSX.utils.book_append_sheet(
+                    wb,
+                    notAttendingSheet,
+                    "Not Attending"
+                );
+            }
+
+            // Sheet 4: Not Responded
+            if (notResponded.length > 0) {
+                const notRespondedData = notResponded.map((att) => ({
+                    "Full Name": att.fullName,
+                    "Group ID": att.groupingId,
+                    "Normalized Name": att.normalisedFullName,
+                }));
+                const notRespondedSheet =
+                    XLSX.utils.json_to_sheet(notRespondedData);
+                XLSX.utils.book_append_sheet(
+                    wb,
+                    notRespondedSheet,
+                    "Not Responded"
+                );
+            }
+            const currentDate = new Date().toISOString().split("T")[0];
+            XLSX.writeFile(wb, `Wedding-Attendees-${currentDate}.xlsx`);
+        } catch (error) {
+            console.error("Excel export failed:", error);
+            setError(
+                `Failed to export Excel: ${
+                    error instanceof Error ? error.message : String(error)
+                }`
+            );
+        }
+    };
+
     if (loading)
         return (
             <Box
@@ -187,12 +271,8 @@ const App: React.FC = () => {
         );
 
     const attending = attendees.filter((a) => a.responseCode === 1);
-    const notAttending = attendees.filter(
-        (a) => a.responseCode === 2
-    );
-    const notResponded = attendees.filter(
-        (a) => a.responseCode === 0
-    );
+    const notAttending = attendees.filter((a) => a.responseCode === 2);
+    const notResponded = attendees.filter((a) => a.responseCode === 0);
 
     return (
         <>
@@ -233,10 +313,20 @@ const App: React.FC = () => {
                             mt: 1,
                         }}
                     >
-                        if anything breaks, blame tim. <br /> also, talk to tim
-                        if you want a CSV/Excel export of all this info.
+                        if anything breaks, blame tim.
                     </Box>
                 </Typography>
+                <Box sx={{ display: "flex", justifyContent: "center", mb: 4 }}>
+                    <Button
+                        variant="contained"
+                        color="primary"
+                        startIcon={<FileDownloadIcon />}
+                        onClick={handleExportToExcel}
+                        sx={{ py: 1, px: 3 }}
+                    >
+                        Download Responses
+                    </Button>
+                </Box>
                 <Box mb={6}>
                     <Typography
                         variant="h4"
