@@ -26,8 +26,6 @@ import { useAuth0 } from "@auth0/auth0-react";
 import SearchBar from "./components/SearchBar";
 import { ConfigSettings } from "./main";
 
-
-
 const App: React.FC = () => {
     const { isAuthenticated, getIdTokenClaims } = useAuth0();
     const [attendees, setAttendees] = useState<AttendeeItem[]>([]);
@@ -256,26 +254,49 @@ const App: React.FC = () => {
         }
     };
 
-    // Filter attendees based on search term
+    // Filter attendees based on search term and then group by groupingId and sort by fullName
     const filteredAttendees = useMemo(() => {
-        if (!searchTerm.trim()) return attendees;
-        const lowerSearchTerm = searchTerm.toLowerCase().trim();
-        return attendees.filter(
-            (attendee) =>
-                attendee.fullName.toLowerCase().includes(lowerSearchTerm) ||
-                attendee.groupingId.toLowerCase().includes(lowerSearchTerm) ||
-                attendee.normalisedFullName
-                    .toLowerCase()
-                    .includes(lowerSearchTerm) ||
-                (attendee.dietary &&
-                    attendee.dietary.toLowerCase().includes(lowerSearchTerm)) ||
-                (attendee.responseCode === 0 &&
-                    "no response".includes(lowerSearchTerm)) ||
-                (attendee.responseCode === 1 &&
-                    "attending".includes(lowerSearchTerm)) ||
-                (attendee.responseCode === 2 &&
-                    "not attending".includes(lowerSearchTerm))
-        );
+        let filtered = attendees;
+        if (searchTerm.trim()) {
+            const lowerSearchTerm = searchTerm.toLowerCase().trim();
+            filtered = attendees.filter(
+                (attendee) =>
+                    attendee.fullName.toLowerCase().includes(lowerSearchTerm) ||
+                    attendee.groupingId
+                        .toLowerCase()
+                        .includes(lowerSearchTerm) ||
+                    attendee.normalisedFullName
+                        .toLowerCase()
+                        .includes(lowerSearchTerm) ||
+                    (attendee.dietary &&
+                        attendee.dietary
+                            .toLowerCase()
+                            .includes(lowerSearchTerm)) ||
+                    (attendee.responseCode === 0 &&
+                        "no response".includes(lowerSearchTerm)) ||
+                    (attendee.responseCode === 1 &&
+                        "attending".includes(lowerSearchTerm)) ||
+                    (attendee.responseCode === 2 &&
+                        "not attending".includes(lowerSearchTerm))
+            );
+        }
+
+        const groupedAttendees: { [key: string]: AttendeeItem[] } = {};
+        filtered.forEach((attendee) => {
+            if (!groupedAttendees[attendee.groupingId]) {
+                groupedAttendees[attendee.groupingId] = [];
+            }
+            groupedAttendees[attendee.groupingId].push(attendee);
+        });
+
+        Object.keys(groupedAttendees).forEach((groupId) => {
+            groupedAttendees[groupId].sort((a, b) =>
+                a.fullName.localeCompare(b.fullName)
+            );
+        });
+        return Object.keys(groupedAttendees)
+            .sort()
+            .flatMap((groupId) => groupedAttendees[groupId]);
     }, [searchTerm, attendees]);
 
     const filterByResponseCode = (
@@ -357,7 +378,7 @@ const App: React.FC = () => {
                             mt: 1,
                         }}
                     >
-                        if anything breaks, blame tim.
+                        if anything breaks, blame tim
                     </Box>
                 </Typography>
 
