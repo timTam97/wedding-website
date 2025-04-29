@@ -13,6 +13,8 @@ import {
     Alert,
     Typography,
     Button,
+    useMediaQuery,
+    useTheme,
 } from "@mui/material";
 import FileDownloadIcon from "@mui/icons-material/FileDownload";
 import * as XLSX from "xlsx";
@@ -22,14 +24,18 @@ import { StyledContainer } from "./components/StyledContainer";
 import { AttendeeItem } from "./types/attendee";
 import LogoutButton from "./components/LogoutButton";
 import { useAuth0 } from "@auth0/auth0-react";
+import SearchBar from "./components/SearchBar";
 import { ConfigSettings } from "./main";
 
 const App: React.FC = () => {
     const { isAuthenticated, getIdTokenClaims } = useAuth0();
     const [attendees, setAttendees] = useState<AttendeeItem[]>([]);
+    const [searchTerm, setSearchTerm] = useState<string>("");
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const dynamoDBRef = useRef<DynamoDBClient | null>(null);
+    const theme = useTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
     useEffect(() => {
         const initializeDynamoDB = async () => {
@@ -250,6 +256,23 @@ const App: React.FC = () => {
         }
     };
 
+    // Filter attendees based on search term
+    const filterAttendees = (attendeeList: AttendeeItem[]): AttendeeItem[] => {
+        if (!searchTerm.trim()) return attendeeList;
+        
+        const lowerSearchTerm = searchTerm.toLowerCase().trim();
+        
+        return attendeeList.filter((attendee) => 
+            attendee.fullName.toLowerCase().includes(lowerSearchTerm) ||
+            attendee.groupingId.toLowerCase().includes(lowerSearchTerm) ||
+            attendee.normalisedFullName.toLowerCase().includes(lowerSearchTerm) ||
+            (attendee.dietary && attendee.dietary.toLowerCase().includes(lowerSearchTerm)) ||
+            (attendee.responseCode === 0 && "no response".includes(lowerSearchTerm)) ||
+            (attendee.responseCode === 1 && "attending".includes(lowerSearchTerm)) ||
+            (attendee.responseCode === 2 && "not attending".includes(lowerSearchTerm))
+        );
+    };
+
     if (loading)
         return (
             <Box
@@ -270,9 +293,11 @@ const App: React.FC = () => {
             </StyledContainer>
         );
 
-    const attending = attendees.filter((a) => a.responseCode === 1);
-    const notAttending = attendees.filter((a) => a.responseCode === 2);
-    const notResponded = attendees.filter((a) => a.responseCode === 0);
+    // Apply filtering to all attendee lists
+    const filteredAttendees = filterAttendees(attendees);
+    const attending = filteredAttendees.filter((a) => a.responseCode === 1);
+    const notAttending = filteredAttendees.filter((a) => a.responseCode === 2);
+    const notResponded = filteredAttendees.filter((a) => a.responseCode === 0);
 
     return (
         <>
@@ -316,6 +341,13 @@ const App: React.FC = () => {
                         if anything breaks, blame tim.
                     </Box>
                 </Typography>
+
+                {/* Search Bar */}
+                <SearchBar 
+                    searchTerm={searchTerm} 
+                    onSearchChange={setSearchTerm} 
+                />
+
                 <Box sx={{ display: "flex", justifyContent: "center", mb: 4 }}>
                     <Button
                         variant="contained"
