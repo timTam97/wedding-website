@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from "react";
 import App from "./App";
 import { createRoot } from "react-dom/client";
-import {
-    ThemeProvider,
-    CssBaseline,
-    CircularProgress,
-    Box,
-} from "@mui/material";
+import { ThemeProvider } from "@mui/material/styles";
+import CssBaseline from "@mui/material/CssBaseline";
+import CircularProgress from "@mui/material/CircularProgress";
+import Box from "@mui/material/Box";
 import { Auth0Provider, withAuthenticationRequired } from "@auth0/auth0-react";
 import { theme } from "./theme";
 import axios from "axios";

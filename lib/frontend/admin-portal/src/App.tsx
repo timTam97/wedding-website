@@ -7,16 +7,13 @@ import {
 } from "@aws-sdk/client-dynamodb";
 import { fromCognitoIdentityPool } from "@aws-sdk/credential-providers";
 import axios from "axios";
-import {
-    Box,
-    CircularProgress,
-    Alert,
-    Typography,
-    Button,
-    useTheme,
-} from "@mui/material";
+import { Box } from "@mui/material";
+import CircularProgress from "@mui/material/CircularProgress";
+import Alert from "@mui/material/Alert";
+import Typography from "@mui/material/Typography";
+import Button from "@mui/material/Button";
+import { useTheme } from "@mui/material/styles";
 import FileDownloadIcon from "@mui/icons-material/FileDownload";
-import * as XLSX from "xlsx";
 import { AttendeeList } from "./components/AttendeeList";
 import { AddAttendeeForm } from "./components/AddAttendeeForm";
 import { StyledContainer } from "./components/StyledContainer";
@@ -178,8 +175,12 @@ const App: React.FC = () => {
         }
     };
 
-    const handleExportToExcel = () => {
+    const [exporting, setExporting] = useState<boolean>(false);
+
+    const handleExportToExcel = async () => {
+        setExporting(true);
         try {
+            const XLSX = await import("xlsx");
             const allAttendees = [...attendees];
             const workbookData = allAttendees.map((attendee) => ({
                 "Full Name": attendee.fullName,
@@ -193,6 +194,7 @@ const App: React.FC = () => {
                 "Dietary Requirements": attendee.dietary,
                 "Normalized Name": attendee.normalisedFullName,
             }));
+
             const wb = XLSX.utils.book_new();
 
             // Sheet 1: All attendees
@@ -242,6 +244,7 @@ const App: React.FC = () => {
                     "Not Responded"
                 );
             }
+
             const currentDate = new Date().toISOString().split("T")[0];
             XLSX.writeFile(wb, `Wedding-Attendees-${currentDate}.xlsx`);
         } catch (error) {
@@ -251,6 +254,8 @@ const App: React.FC = () => {
                     error instanceof Error ? error.message : String(error)
                 }`
             );
+        } finally {
+            setExporting(false);
         }
     };
 
@@ -391,11 +396,18 @@ const App: React.FC = () => {
                     <Button
                         variant="contained"
                         color="primary"
-                        startIcon={<FileDownloadIcon />}
+                        startIcon={
+                            exporting ? (
+                                <CircularProgress size={16} color="inherit" />
+                            ) : (
+                                <FileDownloadIcon />
+                            )
+                        }
                         onClick={handleExportToExcel}
+                        disabled={exporting}
                         sx={{ py: 1, px: 3 }}
                     >
-                        Download Responses
+                        {exporting ? "Exporting..." : "Download Responses"}
                     </Button>
                 </Box>
                 {attending.length > 0 && (
