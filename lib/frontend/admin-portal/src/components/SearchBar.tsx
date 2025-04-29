@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Box, 
   TextField, 
@@ -9,6 +9,7 @@ import {
 } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import ClearIcon from '@mui/icons-material/Clear';
+import debounce from 'lodash/debounce';
 
 interface SearchBarProps {
   searchTerm: string;
@@ -18,10 +19,38 @@ interface SearchBarProps {
 const SearchBar: React.FC<SearchBarProps> = ({ searchTerm, onSearchChange }) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const [inputValue, setInputValue] = useState(searchTerm);
 
-  const handleClear = () => {
-    onSearchChange('');
+  const debouncedSearch = React.useMemo(
+    () => debounce((value: string) => {
+      onSearchChange(value);
+    }, 0),
+    [onSearchChange]
+  );
+
+  useEffect(() => {
+    setInputValue(searchTerm);
+  }, [searchTerm]);
+
+  // Handle input changes
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newValue = e.target.value;
+    setInputValue(newValue);
+    debouncedSearch(newValue);
   };
+
+  // Handle clear button click
+  const handleClear = () => {
+    setInputValue(''); // Clear local state immediately
+    debouncedSearch(''); // Trigger parent update
+  };
+
+  // Cleanup debounced function on unmount
+  useEffect(() => {
+    return () => {
+      debouncedSearch.cancel();
+    };
+  }, [debouncedSearch]);
 
   return (
     <Box 
@@ -36,23 +65,12 @@ const SearchBar: React.FC<SearchBarProps> = ({ searchTerm, onSearchChange }) => 
         fullWidth
         size={isMobile ? "small" : "medium"}
         placeholder="Search any field"
-        value={searchTerm}
-        onChange={(e) => onSearchChange(e.target.value)}
+        value={inputValue} // Use local state instead of searchTerm
+        onChange={handleInputChange}
         sx={{
           maxWidth: '600px',
           backgroundColor: 'background.paper',
           borderRadius: 1,
-          // '& .MuiOutlinedInput-root': {
-          //   borderRadius: theme.shape.borderRadius,
-          //   boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
-          //   transition: 'box-shadow 0.3s ease',
-          //   '&:hover': {
-          //     boxShadow: '0 4px 12px rgba(0,0,0,0.12)',
-          //   },
-          //   '&.Mui-focused': {
-          //     boxShadow: `0 4px 12px ${theme.palette.primary.main}25`,
-          //   },
-          // },
         }}
         InputProps={{
           startAdornment: (
@@ -60,7 +78,7 @@ const SearchBar: React.FC<SearchBarProps> = ({ searchTerm, onSearchChange }) => 
               <SearchIcon color="primary" />
             </InputAdornment>
           ),
-          endAdornment: searchTerm && (
+          endAdornment: inputValue && (
             <InputAdornment position="end">
               <IconButton
                 aria-label="clear search"

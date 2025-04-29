@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
     DynamoDBClient,
     ScanCommand,
@@ -13,7 +13,6 @@ import {
     Alert,
     Typography,
     Button,
-    useMediaQuery,
     useTheme,
 } from "@mui/material";
 import FileDownloadIcon from "@mui/icons-material/FileDownload";
@@ -27,6 +26,8 @@ import { useAuth0 } from "@auth0/auth0-react";
 import SearchBar from "./components/SearchBar";
 import { ConfigSettings } from "./main";
 
+
+
 const App: React.FC = () => {
     const { isAuthenticated, getIdTokenClaims } = useAuth0();
     const [attendees, setAttendees] = useState<AttendeeItem[]>([]);
@@ -35,7 +36,6 @@ const App: React.FC = () => {
     const [error, setError] = useState<string | null>(null);
     const dynamoDBRef = useRef<DynamoDBClient | null>(null);
     const theme = useTheme();
-    const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
 
     useEffect(() => {
         const initializeDynamoDB = async () => {
@@ -257,21 +257,46 @@ const App: React.FC = () => {
     };
 
     // Filter attendees based on search term
-    const filterAttendees = (attendeeList: AttendeeItem[]): AttendeeItem[] => {
-        if (!searchTerm.trim()) return attendeeList;
-        
+    const filteredAttendees = useMemo(() => {
+        if (!searchTerm.trim()) return attendees;
         const lowerSearchTerm = searchTerm.toLowerCase().trim();
-        
-        return attendeeList.filter((attendee) => 
-            attendee.fullName.toLowerCase().includes(lowerSearchTerm) ||
-            attendee.groupingId.toLowerCase().includes(lowerSearchTerm) ||
-            attendee.normalisedFullName.toLowerCase().includes(lowerSearchTerm) ||
-            (attendee.dietary && attendee.dietary.toLowerCase().includes(lowerSearchTerm)) ||
-            (attendee.responseCode === 0 && "no response".includes(lowerSearchTerm)) ||
-            (attendee.responseCode === 1 && "attending".includes(lowerSearchTerm)) ||
-            (attendee.responseCode === 2 && "not attending".includes(lowerSearchTerm))
+        return attendees.filter(
+            (attendee) =>
+                attendee.fullName.toLowerCase().includes(lowerSearchTerm) ||
+                attendee.groupingId.toLowerCase().includes(lowerSearchTerm) ||
+                attendee.normalisedFullName
+                    .toLowerCase()
+                    .includes(lowerSearchTerm) ||
+                (attendee.dietary &&
+                    attendee.dietary.toLowerCase().includes(lowerSearchTerm)) ||
+                (attendee.responseCode === 0 &&
+                    "no response".includes(lowerSearchTerm)) ||
+                (attendee.responseCode === 1 &&
+                    "attending".includes(lowerSearchTerm)) ||
+                (attendee.responseCode === 2 &&
+                    "not attending".includes(lowerSearchTerm))
         );
-    };
+    }, [searchTerm, attendees]);
+
+    const filterByResponseCode = (
+        attendees: AttendeeItem[],
+        responseCode: 0 | 1 | 2
+    ) => attendees.filter((a) => a.responseCode === responseCode);
+
+    const attending = useMemo(
+        () => filterByResponseCode(filteredAttendees, 1),
+        [filteredAttendees]
+    );
+
+    const notAttending = useMemo(
+        () => filterByResponseCode(filteredAttendees, 2),
+        [filteredAttendees]
+    );
+
+    const notResponded = useMemo(
+        () => filterByResponseCode(filteredAttendees, 0),
+        [filteredAttendees]
+    );
 
     if (loading)
         return (
@@ -292,12 +317,6 @@ const App: React.FC = () => {
                 </Alert>
             </StyledContainer>
         );
-
-    // Apply filtering to all attendee lists
-    const filteredAttendees = filterAttendees(attendees);
-    const attending = filteredAttendees.filter((a) => a.responseCode === 1);
-    const notAttending = filteredAttendees.filter((a) => a.responseCode === 2);
-    const notResponded = filteredAttendees.filter((a) => a.responseCode === 0);
 
     return (
         <>
@@ -342,10 +361,9 @@ const App: React.FC = () => {
                     </Box>
                 </Typography>
 
-                {/* Search Bar */}
-                <SearchBar 
-                    searchTerm={searchTerm} 
-                    onSearchChange={setSearchTerm} 
+                <SearchBar
+                    searchTerm={searchTerm}
+                    onSearchChange={setSearchTerm}
                 />
 
                 <Box sx={{ display: "flex", justifyContent: "center", mb: 4 }}>
@@ -359,54 +377,79 @@ const App: React.FC = () => {
                         Download Responses
                     </Button>
                 </Box>
-                <Box mb={6}>
-                    <Typography
-                        variant="h4"
-                        component="h2"
-                        color="primary"
-                        gutterBottom
-                        className="section-title"
-                    >
-                        Attending ({attending.length})
-                    </Typography>
-                    <AttendeeList
-                        attendees={attending}
-                        onUpdate={updateOrAddAttendee}
-                        onDelete={deleteAttendee}
-                    />
-                </Box>
-                <Box mb={6}>
-                    <Typography
-                        variant="h4"
-                        component="h2"
-                        color="primary"
-                        gutterBottom
-                        className="section-title"
-                    >
-                        Not Attending ({notAttending.length})
-                    </Typography>
-                    <AttendeeList
-                        attendees={notAttending}
-                        onUpdate={updateOrAddAttendee}
-                        onDelete={deleteAttendee}
-                    />
-                </Box>
-                <Box mb={6}>
-                    <Typography
-                        variant="h4"
-                        component="h2"
-                        color="primary"
-                        gutterBottom
-                        className="section-title"
-                    >
-                        Not Responded ({notResponded.length})
-                    </Typography>
-                    <AttendeeList
-                        attendees={notResponded}
-                        onUpdate={updateOrAddAttendee}
-                        onDelete={deleteAttendee}
-                    />
-                </Box>
+                {attending.length > 0 && (
+                    <Box mb={6}>
+                        <Typography
+                            variant="h4"
+                            component="h2"
+                            color="primary"
+                            gutterBottom
+                            className="section-title"
+                        >
+                            Attending ({attending.length})
+                        </Typography>
+                        <AttendeeList
+                            attendees={attending}
+                            onUpdate={updateOrAddAttendee}
+                            onDelete={deleteAttendee}
+                        />
+                    </Box>
+                )}
+
+                {notAttending.length > 0 && (
+                    <Box mb={6}>
+                        <Typography
+                            variant="h4"
+                            component="h2"
+                            color="primary"
+                            gutterBottom
+                            className="section-title"
+                        >
+                            Not Attending ({notAttending.length})
+                        </Typography>
+                        <AttendeeList
+                            attendees={notAttending}
+                            onUpdate={updateOrAddAttendee}
+                            onDelete={deleteAttendee}
+                        />
+                    </Box>
+                )}
+
+                {notResponded.length > 0 && (
+                    <Box mb={6}>
+                        <Typography
+                            variant="h4"
+                            component="h2"
+                            color="primary"
+                            gutterBottom
+                            className="section-title"
+                        >
+                            Not Responded ({notResponded.length})
+                        </Typography>
+                        <AttendeeList
+                            attendees={notResponded}
+                            onUpdate={updateOrAddAttendee}
+                            onDelete={deleteAttendee}
+                        />
+                    </Box>
+                )}
+                {attending.length === 0 &&
+                    notAttending.length === 0 &&
+                    notResponded.length === 0 && (
+                        <Box
+                            sx={{
+                                textAlign: "center",
+                                py: 4,
+                                // backgroundColor: "background.paper",
+                                borderRadius: 1,
+                                mb: 6,
+                            }}
+                        >
+                            <Typography variant="h6" color="text.secondary">
+                                No results 😪
+                            </Typography>
+                        </Box>
+                    )}
                 <AddAttendeeForm onAdd={updateOrAddAttendee} />
                 <Box
                     sx={{
