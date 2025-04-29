@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
     DynamoDBClient,
     ScanCommand,
@@ -13,6 +13,7 @@ import {
     Alert,
     Typography,
     Button,
+    useTheme,
 } from "@mui/material";
 import FileDownloadIcon from "@mui/icons-material/FileDownload";
 import * as XLSX from "xlsx";
@@ -22,14 +23,17 @@ import { StyledContainer } from "./components/StyledContainer";
 import { AttendeeItem } from "./types/attendee";
 import LogoutButton from "./components/LogoutButton";
 import { useAuth0 } from "@auth0/auth0-react";
+import SearchBar from "./components/SearchBar";
 import { ConfigSettings } from "./main";
 
 const App: React.FC = () => {
     const { isAuthenticated, getIdTokenClaims } = useAuth0();
     const [attendees, setAttendees] = useState<AttendeeItem[]>([]);
+    const [searchTerm, setSearchTerm] = useState<string>("");
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const dynamoDBRef = useRef<DynamoDBClient | null>(null);
+    const theme = useTheme();
 
     useEffect(() => {
         const initializeDynamoDB = async () => {
@@ -250,6 +254,71 @@ const App: React.FC = () => {
         }
     };
 
+    // Filter attendees based on search term and then group by groupingId and sort by fullName
+    const filteredAttendees = useMemo(() => {
+        let filtered = attendees;
+        if (searchTerm.trim()) {
+            const lowerSearchTerm = searchTerm.toLowerCase().trim();
+            filtered = attendees.filter(
+                (attendee) =>
+                    attendee.fullName.toLowerCase().includes(lowerSearchTerm) ||
+                    attendee.groupingId
+                        .toLowerCase()
+                        .includes(lowerSearchTerm) ||
+                    attendee.normalisedFullName
+                        .toLowerCase()
+                        .includes(lowerSearchTerm) ||
+                    (attendee.dietary &&
+                        attendee.dietary
+                            .toLowerCase()
+                            .includes(lowerSearchTerm)) ||
+                    (attendee.responseCode === 0 &&
+                        "no response".includes(lowerSearchTerm)) ||
+                    (attendee.responseCode === 1 &&
+                        "attending".includes(lowerSearchTerm)) ||
+                    (attendee.responseCode === 2 &&
+                        "not attending".includes(lowerSearchTerm))
+            );
+        }
+
+        const groupedAttendees: { [key: string]: AttendeeItem[] } = {};
+        filtered.forEach((attendee) => {
+            if (!groupedAttendees[attendee.groupingId]) {
+                groupedAttendees[attendee.groupingId] = [];
+            }
+            groupedAttendees[attendee.groupingId].push(attendee);
+        });
+
+        Object.keys(groupedAttendees).forEach((groupId) => {
+            groupedAttendees[groupId].sort((a, b) =>
+                a.fullName.localeCompare(b.fullName)
+            );
+        });
+        return Object.keys(groupedAttendees)
+            .sort()
+            .flatMap((groupId) => groupedAttendees[groupId]);
+    }, [searchTerm, attendees]);
+
+    const filterByResponseCode = (
+        attendees: AttendeeItem[],
+        responseCode: 0 | 1 | 2
+    ) => attendees.filter((a) => a.responseCode === responseCode);
+
+    const attending = useMemo(
+        () => filterByResponseCode(filteredAttendees, 1),
+        [filteredAttendees]
+    );
+
+    const notAttending = useMemo(
+        () => filterByResponseCode(filteredAttendees, 2),
+        [filteredAttendees]
+    );
+
+    const notResponded = useMemo(
+        () => filterByResponseCode(filteredAttendees, 0),
+        [filteredAttendees]
+    );
+
     if (loading)
         return (
             <Box
@@ -269,10 +338,6 @@ const App: React.FC = () => {
                 </Alert>
             </StyledContainer>
         );
-
-    const attending = attendees.filter((a) => a.responseCode === 1);
-    const notAttending = attendees.filter((a) => a.responseCode === 2);
-    const notResponded = attendees.filter((a) => a.responseCode === 0);
 
     return (
         <>
@@ -313,9 +378,15 @@ const App: React.FC = () => {
                             mt: 1,
                         }}
                     >
-                        if anything breaks, blame tim.
+                        if anything breaks, blame tim
                     </Box>
                 </Typography>
+
+                <SearchBar
+                    searchTerm={searchTerm}
+                    onSearchChange={setSearchTerm}
+                />
+
                 <Box sx={{ display: "flex", justifyContent: "center", mb: 4 }}>
                     <Button
                         variant="contained"
@@ -327,54 +398,79 @@ const App: React.FC = () => {
                         Download Responses
                     </Button>
                 </Box>
-                <Box mb={6}>
-                    <Typography
-                        variant="h4"
-                        component="h2"
-                        color="primary"
-                        gutterBottom
-                        className="section-title"
-                    >
-                        Attending ({attending.length})
-                    </Typography>
-                    <AttendeeList
-                        attendees={attending}
-                        onUpdate={updateOrAddAttendee}
-                        onDelete={deleteAttendee}
-                    />
-                </Box>
-                <Box mb={6}>
-                    <Typography
-                        variant="h4"
-                        component="h2"
-                        color="primary"
-                        gutterBottom
-                        className="section-title"
-                    >
-                        Not Attending ({notAttending.length})
-                    </Typography>
-                    <AttendeeList
-                        attendees={notAttending}
-                        onUpdate={updateOrAddAttendee}
-                        onDelete={deleteAttendee}
-                    />
-                </Box>
-                <Box mb={6}>
-                    <Typography
-                        variant="h4"
-                        component="h2"
-                        color="primary"
-                        gutterBottom
-                        className="section-title"
-                    >
-                        Not Responded ({notResponded.length})
-                    </Typography>
-                    <AttendeeList
-                        attendees={notResponded}
-                        onUpdate={updateOrAddAttendee}
-                        onDelete={deleteAttendee}
-                    />
-                </Box>
+                {attending.length > 0 && (
+                    <Box mb={6}>
+                        <Typography
+                            variant="h4"
+                            component="h2"
+                            color="primary"
+                            gutterBottom
+                            className="section-title"
+                        >
+                            Attending ({attending.length})
+                        </Typography>
+                        <AttendeeList
+                            attendees={attending}
+                            onUpdate={updateOrAddAttendee}
+                            onDelete={deleteAttendee}
+                        />
+                    </Box>
+                )}
+
+                {notAttending.length > 0 && (
+                    <Box mb={6}>
+                        <Typography
+                            variant="h4"
+                            component="h2"
+                            color="primary"
+                            gutterBottom
+                            className="section-title"
+                        >
+                            Not Attending ({notAttending.length})
+                        </Typography>
+                        <AttendeeList
+                            attendees={notAttending}
+                            onUpdate={updateOrAddAttendee}
+                            onDelete={deleteAttendee}
+                        />
+                    </Box>
+                )}
+
+                {notResponded.length > 0 && (
+                    <Box mb={6}>
+                        <Typography
+                            variant="h4"
+                            component="h2"
+                            color="primary"
+                            gutterBottom
+                            className="section-title"
+                        >
+                            Not Responded ({notResponded.length})
+                        </Typography>
+                        <AttendeeList
+                            attendees={notResponded}
+                            onUpdate={updateOrAddAttendee}
+                            onDelete={deleteAttendee}
+                        />
+                    </Box>
+                )}
+                {attending.length === 0 &&
+                    notAttending.length === 0 &&
+                    notResponded.length === 0 && (
+                        <Box
+                            sx={{
+                                textAlign: "center",
+                                py: 4,
+                                // backgroundColor: "background.paper",
+                                borderRadius: 1,
+                                mb: 6,
+                            }}
+                        >
+                            <Typography variant="h6" color="text.secondary">
+                                No results 😪
+                            </Typography>
+                        </Box>
+                    )}
                 <AddAttendeeForm onAdd={updateOrAddAttendee} />
                 <Box
                     sx={{

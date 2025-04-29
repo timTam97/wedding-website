@@ -4,6 +4,43 @@
   margin: 0 auto;
 }
 
+/* Search Bar Styles */
+.search-container {
+  margin-bottom: 24px;
+  width: 100%;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  font-size: 16px;
+}
+
+.search-input:focus {
+  border-color: #3498db;
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+  outline: none;
+}
+
+/* Responsive styles for search bar */
+@media (max-width: 600px) {
+  .search-container {
+    padding: 0 16px;
+  }
+  
+  .search-input {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+}
+
 .attendee-list {
   margin: 20px 0;
 }
