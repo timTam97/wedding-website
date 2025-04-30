@@ -190,7 +190,11 @@ export const AttendeeList: React.FC<AttendeeListProps> = ({
                                             tooltip: {
                                                 sx: {
                                                     textAlign: "center",
-                                                    backgroundColor: "grey.100",
+                                                    backgroundColor: (theme) =>
+                                                        theme.palette.mode ===
+                                                        "dark"
+                                                            ? "grey.800"
+                                                            : "grey.100",
                                                     color: "text.primary",
                                                     fontSize: "0.875rem",
                                                 },
@@ -211,9 +215,12 @@ export const AttendeeList: React.FC<AttendeeListProps> = ({
                         {sortedGroupIds.map((groupId) => (
                             <React.Fragment key={groupId}>
                                 <TableRow
+                                    className="group-header-row"
                                     sx={{
                                         backgroundColor:
-                                            theme.palette.grey[100],
+                                            theme.palette.mode === "dark"
+                                                ? theme.palette.grey[900]
+                                                : theme.palette.grey[100],
                                     }}
                                 >
                                     <TableCell
@@ -338,6 +345,7 @@ export const AttendeeList: React.FC<AttendeeListProps> = ({
                     sx={{
                         bgcolor: "error.light",
                         color: "error.contrastText",
+                        borderBottom: `1px solid ${theme.palette.divider}`,
                     }}
                 >
                     Confirm Deletion

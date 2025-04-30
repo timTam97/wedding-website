@@ -17,7 +17,9 @@
   width: 100%;
   padding: 12px 16px;
   border-radius: 8px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--border-color, #ddd);
+  background-color: var(--input-bg, #fff);
+  color: var(--input-text, inherit);
   box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   transition: all 0.3s ease;
   font-size: 16px;
@@ -27,6 +29,24 @@
   border-color: #3498db;
   box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
   outline: none;
+}
+
+/* Dark mode variables */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --border-color: #444;
+    --input-bg: #2d2d2d;
+    --input-text: #ecf0f1;
+  }
+}
+
+/* Light mode variables */
+@media (prefers-color-scheme: light) {
+  :root {
+    --border-color: #ddd;
+    --input-bg: #fff;
+    --input-text: inherit;
+  }
 }
 
 /* Responsive styles for search bar */
@@ -185,5 +205,3 @@ label {
 .attendee-list button {
   margin-right: 4px;
 }
-
-

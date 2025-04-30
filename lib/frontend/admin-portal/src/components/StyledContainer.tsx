@@ -5,8 +5,10 @@ export const StyledContainer = styled(Container)(
     ({ theme }: { theme: Theme }) => ({
         minHeight: "100vh",
         paddingBottom: theme.spacing(8),
+        transition: "background-color 0.3s, color 0.3s",
         "& .section-title": {
             position: "relative",
+            color: theme.palette.primary.main,
             "&::after": {
                 content: '""',
                 position: "absolute",

@@ -1,6 +1,56 @@
-import { createTheme } from "@mui/material/styles";
+import { createTheme, Theme } from "@mui/material/styles";
+import { ThemeOptions } from "@mui/material/styles";
 
-export const theme = createTheme({
+type AppThemeMode = "light" | "dark";
+
+// Define the light mode palette
+const lightPalette = {
+    mode: "light" as const,
+    primary: {
+        main: "#3498db",
+        light: "#34495e",
+        dark: "#2c3e50",
+    },
+    secondary: {
+        main: "#e74c3c",
+        light: "#e67e22",
+        dark: "#c0392b",
+    },
+    background: {
+        default: "#ecf0f1",
+        paper: "#ffffff",
+    },
+    text: {
+        primary: "#2c3e50",
+        secondary: "#7f8c8d",
+    },
+};
+
+// Define the dark mode palette
+const darkPalette = {
+    mode: "dark" as const,
+    primary: {
+        main: "#63b3ed", // Lighter blue for dark mode
+        light: "#4a69bd",
+        dark: "#3498db",
+    },
+    secondary: {
+        main: "#ff6b6b", // Adjusted red for dark mode
+        light: "#ff7f50",
+        dark: "#e74c3c",
+    },
+    background: {
+        default: "#121212", // Dark background
+        paper: "#1e1e1e", // Slightly lighter for paper elements
+    },
+    text: {
+        primary: "#ecf0f1", // Light text for dark backgrounds
+        secondary: "#bdc3c7",
+    },
+};
+
+// Create theme components based on mode
+const getThemeOptions = (mode: AppThemeMode): ThemeOptions => ({
     breakpoints: {
         values: {
             xs: 0,
@@ -13,23 +63,7 @@ export const theme = createTheme({
     shape: {
         borderRadius: 8,
     },
-    palette: {
-        mode: "light",
-        primary: {
-            main: "#3498db",
-            light: "#34495e",
-            dark: "#2c3e50",
-        },
-        secondary: {
-            main: "#e74c3c",
-            light: "#e67e22",
-            dark: "#c0392b",
-        },
-        background: {
-            default: "#ecf0f1",
-            paper: "#ffffff",
-        },
-    },
+    palette: mode === "light" ? lightPalette : darkPalette,
     typography: {
         fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
         h1: {
@@ -50,7 +84,9 @@ export const theme = createTheme({
     },
     components: {
         MuiPaper: {
-            styleOverrides: {},
+            styleOverrides: {
+                root: {},
+            },
         },
         MuiTableContainer: {
             styleOverrides: {
@@ -62,10 +98,10 @@ export const theme = createTheme({
         MuiTableHead: {
             styleOverrides: {
                 root: {
-                    backgroundColor: "#f8f9fa",
+                    backgroundColor: mode === "light" ? "#f8f9fa" : "#333333",
                     "& .MuiTableCell-root": {
                         fontWeight: 600,
-                        color: "#2c3e50",
+                        color: mode === "light" ? "#2c3e50" : "#ecf0f1",
                     },
                 },
             },
@@ -73,14 +109,24 @@ export const theme = createTheme({
         MuiTableBody: {
             styleOverrides: {
                 root: {
-                    "& .MuiTableRow-root:nth-of-type(odd)": {
-                        backgroundColor: "rgba(0, 0, 0, 0.02)",
+                    "& .MuiTableRow-root:not(.group-header-row):nth-of-type(odd)":
+                        {
+                            backgroundColor:
+                                mode === "light"
+                                    ? "rgba(0, 0, 0, 0.02)"
+                                    : "rgba(255, 255, 255, 0.03)",
+                        },
+                    "& .group-header-row": {
+                        backgroundColor:
+                            mode === "light" ? "#f8f9fa" : "#333333",
                     },
                 },
             },
         },
         MuiTableRow: {
-            styleOverrides: {},
+            styleOverrides: {
+                root: {},
+            },
         },
         MuiTableCell: {
             styleOverrides: {
@@ -106,5 +152,20 @@ export const theme = createTheme({
                 },
             },
         },
+        MuiCssBaseline: {
+            styleOverrides: {
+                body: {
+                    transition: "background-color 0.3s, color 0.3s",
+                },
+            },
+        },
     },
 });
+
+// Create theme based on mode
+export const createAppTheme = (mode: AppThemeMode): Theme => {
+    return createTheme(getThemeOptions(mode));
+};
+
+// Fallback for backward compatibility
+export const theme = createAppTheme("light");

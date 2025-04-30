@@ -12,7 +12,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import Alert from "@mui/material/Alert";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
-import { useTheme } from "@mui/material/styles";
+import { useTheme, ThemeProvider } from "@mui/material/styles";
 import FileDownloadIcon from "@mui/icons-material/FileDownload";
 import { AttendeeList } from "./components/AttendeeList";
 import { AddAttendeeForm } from "./components/AddAttendeeForm";
