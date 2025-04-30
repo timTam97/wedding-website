@@ -1,13 +1,10 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState } from "react";
 import App from "./App";
 import { createRoot } from "react-dom/client";
-import { ThemeProvider } from "@mui/material/styles";
-import useMediaQuery from "@mui/material/useMediaQuery";
-import CssBaseline from "@mui/material/CssBaseline";
 import CircularProgress from "@mui/material/CircularProgress";
 import Box from "@mui/material/Box";
 import { Auth0Provider, withAuthenticationRequired } from "@auth0/auth0-react";
-import { createAppTheme } from "./theme";
+import { ThemeProvider } from "./context/ThemeContext";
 import axios from "axios";
 
 export interface ConfigSettings {
@@ -20,16 +17,6 @@ export interface ConfigSettings {
 const AppWrapper: React.FC = () => {
     const [settings, setSettings] = useState<ConfigSettings | null>(null);
     const [error, setError] = useState<string | null>(null);
-
-    // Detect user's system preference for dark mode
-    const prefersDarkMode = useMediaQuery("(prefers-color-scheme: dark)");
-
-    // Create theme based on system preference
-    const theme = useMemo(() => {
-        const mode = prefersDarkMode ? "dark" : "light";
-        console.log(`System preference detected: ${mode} mode`);
-        return createAppTheme(mode);
-    }, [prefersDarkMode]);
 
     useEffect(() => {
         const loadSettings = async () => {
@@ -84,8 +71,7 @@ const AppWrapper: React.FC = () => {
             }}
         >
             <React.StrictMode>
-                <ThemeProvider theme={theme}>
-                    <CssBaseline />
+                <ThemeProvider>
                     <ProtectedApp />
                 </ThemeProvider>
             </React.StrictMode>
