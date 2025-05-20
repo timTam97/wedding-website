@@ -21,6 +21,8 @@ import { AttendeeItem } from "./types/attendee";
 import LogoutButton from "./components/LogoutButton";
 import { useAuth0 } from "@auth0/auth0-react";
 import SearchBar from "./components/SearchBar";
+import NavigationMenu from "./components/NavigationMenu";
+import ScrollToTopButton from "./components/ScrollToTopButton";
 import { ConfigSettings } from "./main";
 
 const App: React.FC = () => {
@@ -392,7 +394,7 @@ const App: React.FC = () => {
                     onSearchChange={setSearchTerm}
                 />
 
-                <Box sx={{ display: "flex", justifyContent: "center", mb: 4 }}>
+                <Box sx={{ display: "flex", justifyContent: "center", mb: 4, gap: 2, flexWrap: "wrap" }}>
                     <Button
                         variant="contained"
                         color="primary"
@@ -409,6 +411,11 @@ const App: React.FC = () => {
                     >
                         {exporting ? "Exporting..." : "Download Responses"}
                     </Button>
+                    
+                    <NavigationMenu 
+                        notAttending={notAttending.length > 0} 
+                        notResponded={notResponded.length > 0} 
+                    />
                 </Box>
                 {attending.length > 0 && (
                     <Box mb={6}>
@@ -430,7 +437,7 @@ const App: React.FC = () => {
                 )}
 
                 {notAttending.length > 0 && (
-                    <Box mb={6}>
+                    <Box mb={6} id="not-attending-section">
                         <Typography
                             variant="h4"
                             component="h2"
@@ -449,7 +456,7 @@ const App: React.FC = () => {
                 )}
 
                 {notResponded.length > 0 && (
-                    <Box mb={6}>
+                    <Box mb={6} id="not-responded-section">
                         <Typography
                             variant="h4"
                             component="h2"
@@ -483,7 +490,9 @@ const App: React.FC = () => {
                             </Typography>
                         </Box>
                     )}
-                <AddAttendeeForm onAdd={updateOrAddAttendee} />
+                <Box id="add-attendee-section">
+                    <AddAttendeeForm onAdd={updateOrAddAttendee} />
+                </Box>
                 <Box
                     sx={{
                         display: "flex",
@@ -496,6 +505,7 @@ const App: React.FC = () => {
                     <LogoutButton />
                 </Box>
             </StyledContainer>
+            <ScrollToTopButton />
         </>
     );
 };
