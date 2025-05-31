@@ -162,7 +162,7 @@ function RSVPSection() {
             setFeedback({
                 type: "error",
                 message:
-                    "Unable to find your invitation. Please check your name and try again.",
+                    "Unable to find your invitation. Please check your name, refresh the page and try again.",
             });
         } finally {
             setIsLoading(false);
