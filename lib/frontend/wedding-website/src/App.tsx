@@ -6,6 +6,7 @@ import SectionDivider from "./components/SectionDivider";
 import RSVPSection from "./components/RSVPSection";
 import MapSection from "./components/MapSection";
 import CountdownTimer from "./components/CountdownTimer";
+import JumpToSectionButton from "./components/JumpToSectionButton";
 import { useEffect } from "react";
 import axios from "axios";
 
@@ -32,7 +33,7 @@ function App() {
 
     return (
         <div className="wedding-site">
-            <motion.header className="hero-section">
+            <motion.header id="hero" className="hero-section">
                 <div className="overlay-text">
                     <motion.h1
                         className="title-name"
@@ -86,6 +87,7 @@ function App() {
                 </div>
             </motion.header>
             <motion.section
+                id="special-day"
                 className="photo-section section-spacing"
                 variants={sectionVariants}
                 initial="visible"
@@ -127,11 +129,11 @@ function App() {
                 </div>
             </motion.section>
             <SectionDivider color="#601806" />
-            <MapSection />
+            <MapSection id="map" />
             <SectionDivider color="#601806" />
-            <FAQSection />
+            <FAQSection id="faq" />
             <SectionDivider color="#601806" />
-            <RSVPSection />
+            <RSVPSection id="rsvp" />
             <motion.div
                 className="site-footer"
                 initial={{ opacity: 0 }}
@@ -141,6 +143,7 @@ function App() {
             >
                 <p>Built with ❤️ by Tim</p>
             </motion.div>
+                <JumpToSectionButton />
         </div>
     );
 }

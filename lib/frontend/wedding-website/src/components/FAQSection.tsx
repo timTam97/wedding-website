@@ -5,11 +5,16 @@ import { FiExternalLink } from "react-icons/fi";
 import "./FAQSection.css";
 import { faqs } from "./faqData";
 
-function FAQSection() {
+interface FAQSectionProps {
+    id?: string;
+}
+
+const FAQSection: React.FC<FAQSectionProps> = ({ id }) => {
     const [openIndex, setOpenIndex] = useState<number | null>(null);
 
     return (
         <motion.section
+            id={id}
             className="faq-section"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}

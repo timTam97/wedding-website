@@ -1,9 +1,14 @@
 import { motion } from "motion/react";
 import "./MapSection.css";
 
-function MapSection() {
+interface MapSectionProps {
+    id?: string;
+}
+
+const MapSection: React.FC<MapSectionProps> = ({ id }) => {
     return (
         <motion.section
+            id={id}
             className="map-section"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}

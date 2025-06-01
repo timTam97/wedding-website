@@ -36,7 +36,11 @@ interface GroupFormData {
     members: InviteeMember[];
 }
 
-function RSVPSection() {
+interface RSVPSectionProps {
+    id?: string;
+}
+
+const RSVPSection: React.FC<RSVPSectionProps> = ({ id }) => {
     const [isInitialLookup, setIsInitialLookup] = useState(true);
     const [isLoading, setIsLoading] = useState(false);
     const [feedback, setFeedback] = useState<{
@@ -197,6 +201,7 @@ function RSVPSection() {
 
     return (
         <motion.section
+            id={id}
             className="rsvp-section"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
