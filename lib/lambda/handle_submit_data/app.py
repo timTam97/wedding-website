@@ -8,6 +8,7 @@ import boto3
 import json
 from botocore.client import Config
 from aws_lambda_powertools import Tracer, Logger
+from time import time
 
 tracer = Tracer()
 logger = Logger()
@@ -35,6 +36,7 @@ def handler(event, _):
 
     with dynamodb.batch_writer() as batch:
         for rsvp_response in rsvp_responses:
+            rsvp_response["submitted_timestamp"] = int(time())
             batch.put_item(Item=rsvp_response)
 
     return {
