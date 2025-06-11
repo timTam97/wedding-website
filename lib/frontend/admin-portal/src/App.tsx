@@ -34,6 +34,12 @@ const App: React.FC = () => {
     const dynamoDBRef = useRef<DynamoDBClient | null>(null);
     const theme = useTheme();
 
+    // Utility function to format timestamp
+    const formatTimestamp = (timestamp?: number): string => {
+        if (!timestamp) return "Not submitted";
+        return new Date(timestamp * 1000).toLocaleString();
+    };
+
     useEffect(() => {
         const initializeDynamoDB = async () => {
             await axios
@@ -110,6 +116,9 @@ const App: React.FC = () => {
                             dietary:
                                 item.dietary.S ?? // @TODO EMPTY STRING CHECK PLSSS
                                 "No specified dietary requirements",
+                            submitted_timestamp: item.submitted_timestamp?.N 
+                                ? parseInt(item.submitted_timestamp.N) 
+                                : undefined,
                         };
                     })
                 );
@@ -195,6 +204,7 @@ const App: React.FC = () => {
                 "Group ID": attendee.groupingId,
                 "Dietary Requirements": attendee.dietary,
                 "Normalized Name": attendee.normalisedFullName,
+                "Submitted Time": formatTimestamp(attendee.submitted_timestamp),
             }));
 
             const wb = XLSX.utils.book_new();
@@ -210,6 +220,7 @@ const App: React.FC = () => {
                     "Group ID": att.groupingId,
                     "Dietary Requirements": att.dietary,
                     "Normalized Name": att.normalisedFullName,
+                    "Submitted Time": formatTimestamp(att.submitted_timestamp),
                 }));
                 const attendingSheet = XLSX.utils.json_to_sheet(attendingData);
                 XLSX.utils.book_append_sheet(wb, attendingSheet, "Attending");
@@ -221,6 +232,7 @@ const App: React.FC = () => {
                     "Full Name": att.fullName,
                     "Group ID": att.groupingId,
                     "Normalized Name": att.normalisedFullName,
+                    "Submitted Time": formatTimestamp(att.submitted_timestamp),
                 }));
                 const notAttendingSheet =
                     XLSX.utils.json_to_sheet(notAttendingData);

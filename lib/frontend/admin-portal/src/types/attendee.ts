@@ -8,6 +8,7 @@ export interface AttendeeItem {
     // 2 - not attending
     responseCode: 0 | 1 | 2;
     dietary: string;
+    submitted_timestamp?: number; // UNIX
 }
 
 export interface AttendeeListProps {

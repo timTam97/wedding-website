@@ -47,6 +47,14 @@ export const AttendeeList: React.FC<AttendeeListProps> = ({
         attendee: null,
     });
 
+    // Utility function to format timestamp
+    const formatTimestamp = (timestamp?: number): string => {
+        if (!timestamp) {
+            return "";
+        }
+        return new Date(timestamp * 1000).toLocaleString();
+    };
+
     const groupedAttendees = useMemo(() => {
         const groups: { [key: string]: AttendeeItem[] } = {};
         attendees.forEach((attendee) => {
@@ -208,6 +216,7 @@ export const AttendeeList: React.FC<AttendeeListProps> = ({
                             <TableCell>Group ID</TableCell>
                             <TableCell>RSVP Status</TableCell>
                             <TableCell>Dietary</TableCell>
+                            <TableCell>Submitted Time</TableCell>
                             <TableCell align="right">Actions</TableCell>
                         </TableRow>
                     </TableHead>
@@ -224,7 +233,7 @@ export const AttendeeList: React.FC<AttendeeListProps> = ({
                                     }}
                                 >
                                     <TableCell
-                                        colSpan={6}
+                                        colSpan={7}
                                         sx={{
                                             py: 1,
                                             fontWeight: "bold",
@@ -269,6 +278,11 @@ export const AttendeeList: React.FC<AttendeeListProps> = ({
                                                 "responseCode"
                                             )}
                                             {renderCell(attendee, "dietary")}
+                                            <TableCell>
+                                                {formatTimestamp(
+                                                    attendee.submitted_timestamp
+                                                )}
+                                            </TableCell>
                                             <TableCell align="right">
                                                 {editingId ===
                                                 attendee.normalisedFullName ? (
