@@ -360,12 +360,14 @@ function RSVPSection() {
                             </div>
                         </motion.div>
                     ))}
-                    <div className="update-note">
-                        <span className="info-icon">ⓘ</span>
-                        No worries if you can't respond for everyone right now!
-                        You can save your current responses now and update them
-                        at any time before the RSVP date.
-                    </div>
+                    {groupData.members.length > 1 && (
+                        <div className="update-note">
+                            <span className="info-icon">ⓘ</span>
+                            No worries if you can't respond for everyone right now!
+                            You can save your current responses now and update them
+                            at any time before the RSVP date.
+                        </div>
+                    )}
                     <button
                         type="submit"
                         className={`submit-btn ${feedback?.type || ""}`}
