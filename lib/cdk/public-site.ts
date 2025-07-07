@@ -73,7 +73,6 @@ export default function PublicWebsite(
         target: r53.RecordTarget.fromAlias(
             new r53Targets.CloudFrontTarget(distro)
         ),
-        ttl: Duration.seconds(10),
     });
 
     new CfnOutput(stack, "PublicWebsiteDomainName", {
