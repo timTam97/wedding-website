@@ -15,6 +15,7 @@ export interface AttendeeListProps {
     attendees: AttendeeItem[];
     onUpdate: (attendee: AttendeeItem) => Promise<void>;
     onDelete: (normalisedFullName: string) => Promise<void>;
+    sortByTimestamp?: boolean;
 }
 
 export interface AddAttendeeFormProps {

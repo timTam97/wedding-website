@@ -14,6 +14,8 @@ import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import { useTheme, ThemeProvider } from "@mui/material/styles";
 import FileDownloadIcon from "@mui/icons-material/FileDownload";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import GroupWorkIcon from "@mui/icons-material/GroupWork";
 import { AttendeeList } from "./components/AttendeeList";
 import { AddAttendeeForm } from "./components/AddAttendeeForm";
 import { StyledContainer } from "./components/StyledContainer";
@@ -31,6 +33,7 @@ const App: React.FC = () => {
     const [searchTerm, setSearchTerm] = useState<string>("");
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
+    const [sortByTimestamp, setSortByTimestamp] = useState<boolean>(false);
     const dynamoDBRef = useRef<DynamoDBClient | null>(null);
     const theme = useTheme();
 
@@ -273,7 +276,7 @@ const App: React.FC = () => {
         }
     };
 
-    // Filter attendees based on search term and then group by groupingId and sort by fullName
+    // Filter attendees based on search term and then sort by either groupingId or timestamp
     const filteredAttendees = useMemo(() => {
         let filtered = attendees;
         if (searchTerm.trim()) {
@@ -300,23 +303,37 @@ const App: React.FC = () => {
             );
         }
 
-        const groupedAttendees: { [key: string]: AttendeeItem[] } = {};
-        filtered.forEach((attendee) => {
-            if (!groupedAttendees[attendee.groupingId]) {
-                groupedAttendees[attendee.groupingId] = [];
-            }
-            groupedAttendees[attendee.groupingId].push(attendee);
-        });
+        if (sortByTimestamp) {
+            // Sort by timestamp (most recent first), with undefined timestamps at the end
+            return filtered.sort((a, b) => {
+                // Handle undefined timestamps - put them at the end
+                if (!a.submitted_timestamp && !b.submitted_timestamp) return 0;
+                if (!a.submitted_timestamp) return 1;
+                if (!b.submitted_timestamp) return -1;
+                
+                // Sort by timestamp descending (most recent first)
+                return b.submitted_timestamp - a.submitted_timestamp;
+            });
+        } else {
+            // Group by groupingId and sort by fullName (original behavior)
+            const groupedAttendees: { [key: string]: AttendeeItem[] } = {};
+            filtered.forEach((attendee) => {
+                if (!groupedAttendees[attendee.groupingId]) {
+                    groupedAttendees[attendee.groupingId] = [];
+                }
+                groupedAttendees[attendee.groupingId].push(attendee);
+            });
 
-        Object.keys(groupedAttendees).forEach((groupId) => {
-            groupedAttendees[groupId].sort((a, b) =>
-                a.fullName.localeCompare(b.fullName)
-            );
-        });
-        return Object.keys(groupedAttendees)
-            .sort()
-            .flatMap((groupId) => groupedAttendees[groupId]);
-    }, [searchTerm, attendees]);
+            Object.keys(groupedAttendees).forEach((groupId) => {
+                groupedAttendees[groupId].sort((a, b) =>
+                    a.fullName.localeCompare(b.fullName)
+                );
+            });
+            return Object.keys(groupedAttendees)
+                .sort()
+                .flatMap((groupId) => groupedAttendees[groupId]);
+        }
+    }, [searchTerm, attendees, sortByTimestamp]);
 
     const filterByResponseCode = (
         attendees: AttendeeItem[],
@@ -424,6 +441,16 @@ const App: React.FC = () => {
                         {exporting ? "Exporting..." : "Download Responses"}
                     </Button>
                     
+                    <Button
+                        variant={sortByTimestamp ? "contained" : "outlined"}
+                        color="secondary"
+                        startIcon={sortByTimestamp ? <AccessTimeIcon /> : <GroupWorkIcon />}
+                        onClick={() => setSortByTimestamp(!sortByTimestamp)}
+                        sx={{ py: 1, px: 3 }}
+                    >
+                        {sortByTimestamp ? "Sorting by RSVP Time" : "Sorting by Group"}
+                    </Button>
+                    
                     <NavigationMenu 
                         notAttending={notAttending.length > 0} 
                         notResponded={notResponded.length > 0} 
@@ -444,6 +471,7 @@ const App: React.FC = () => {
                             attendees={attending}
                             onUpdate={updateOrAddAttendee}
                             onDelete={deleteAttendee}
+                            sortByTimestamp={sortByTimestamp}
                         />
                     </Box>
                 )}
@@ -463,6 +491,7 @@ const App: React.FC = () => {
                             attendees={notAttending}
                             onUpdate={updateOrAddAttendee}
                             onDelete={deleteAttendee}
+                            sortByTimestamp={sortByTimestamp}
                         />
                     </Box>
                 )}
@@ -482,6 +511,7 @@ const App: React.FC = () => {
                             attendees={notResponded}
                             onUpdate={updateOrAddAttendee}
                             onDelete={deleteAttendee}
+                            sortByTimestamp={sortByTimestamp}
                         />
                     </Box>
                 )}

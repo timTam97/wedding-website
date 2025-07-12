@@ -35,6 +35,7 @@ export const AttendeeList: React.FC<AttendeeListProps> = ({
     attendees,
     onUpdate,
     onDelete,
+    sortByTimestamp = false,
 }) => {
     const theme = useTheme();
     const [editingId, setEditingId] = useState<string | null>(null);
@@ -221,132 +222,201 @@ export const AttendeeList: React.FC<AttendeeListProps> = ({
                         </TableRow>
                     </TableHead>
                     <TableBody>
-                        {sortedGroupIds.map((groupId) => (
-                            <React.Fragment key={groupId}>
-                                <TableRow
-                                    className="group-header-row"
-                                    sx={{
-                                        backgroundColor:
-                                            theme.palette.mode === "dark"
-                                                ? theme.palette.grey[900]
-                                                : theme.palette.grey[100],
-                                    }}
-                                >
-                                    <TableCell
-                                        colSpan={7}
-                                        sx={{
-                                            py: 1,
-                                            fontWeight: "bold",
-                                            color: theme.palette.primary.main,
-                                        }}
-                                    >
-                                        <Box
-                                            sx={{
-                                                display: "flex",
-                                                alignItems: "center",
-                                                gap: 1,
-                                            }}
-                                        >
-                                            <GroupIcon fontSize="small" />
-                                            <Typography variant="subtitle1">
-                                                {groupId} (
-                                                {
-                                                    groupedAttendees[groupId]
-                                                        .length
-                                                }
-                                                )
-                                            </Typography>
-                                        </Box>
+                        {sortByTimestamp ? (
+                            // When sorting by timestamp, show attendees in a flat list without group headers
+                            attendees.map((attendee) => (
+                                <TableRow key={attendee.normalisedFullName}>
+                                    {renderCell(attendee, "fullName")}
+                                    {renderCell(attendee, "normalisedFullName")}
+                                    {renderCell(attendee, "groupingId")}
+                                    {renderCell(attendee, "responseCode")}
+                                    {renderCell(attendee, "dietary")}
+                                    <TableCell>
+                                        {formatTimestamp(
+                                            attendee.submitted_timestamp
+                                        )}
+                                    </TableCell>
+                                    <TableCell align="right">
+                                        {editingId === attendee.normalisedFullName ? (
+                                            <Box>
+                                                <Tooltip title="Save changes">
+                                                    <IconButton
+                                                        color="primary"
+                                                        onClick={() =>
+                                                            handleSave(attendee)
+                                                        }
+                                                        size="small"
+                                                    >
+                                                        <SaveIcon />
+                                                    </IconButton>
+                                                </Tooltip>
+                                                <Tooltip title="Cancel editing">
+                                                    <IconButton
+                                                        color="error"
+                                                        onClick={handleCancel}
+                                                        size="small"
+                                                    >
+                                                        <CancelIcon />
+                                                    </IconButton>
+                                                </Tooltip>
+                                            </Box>
+                                        ) : (
+                                            <Box>
+                                                <Tooltip title="Edit attendee">
+                                                    <IconButton
+                                                        color="primary"
+                                                        onClick={() =>
+                                                            handleEdit(attendee)
+                                                        }
+                                                        size="small"
+                                                    >
+                                                        <EditIcon />
+                                                    </IconButton>
+                                                </Tooltip>
+                                                <Tooltip title="Delete attendee">
+                                                    <IconButton
+                                                        color="error"
+                                                        onClick={() =>
+                                                            handleDeleteClick(
+                                                                attendee
+                                                            )
+                                                        }
+                                                        size="small"
+                                                    >
+                                                        <DeleteIcon />
+                                                    </IconButton>
+                                                </Tooltip>
+                                            </Box>
+                                        )}
                                     </TableCell>
                                 </TableRow>
-                                {groupedAttendees[groupId]
-                                    .sort((a, b) =>
-                                        a.fullName.localeCompare(b.fullName)
-                                    )
-                                    .map((attendee) => (
-                                        <TableRow
-                                            key={attendee.normalisedFullName}
+                            ))
+                        ) : (
+                            // When sorting by group, show attendees grouped with headers
+                            sortedGroupIds.map((groupId) => (
+                                <React.Fragment key={groupId}>
+                                    <TableRow
+                                        className="group-header-row"
+                                        sx={{
+                                            backgroundColor:
+                                                theme.palette.mode === "dark"
+                                                    ? theme.palette.grey[900]
+                                                    : theme.palette.grey[100],
+                                        }}
+                                    >
+                                        <TableCell
+                                            colSpan={7}
+                                            sx={{
+                                                py: 1,
+                                                fontWeight: "bold",
+                                                color: theme.palette.primary.main,
+                                            }}
                                         >
-                                            {renderCell(attendee, "fullName")}
-                                            {renderCell(
-                                                attendee,
-                                                "normalisedFullName"
-                                            )}
-                                            {renderCell(attendee, "groupingId")}
-                                            {renderCell(
-                                                attendee,
-                                                "responseCode"
-                                            )}
-                                            {renderCell(attendee, "dietary")}
-                                            <TableCell>
-                                                {formatTimestamp(
-                                                    attendee.submitted_timestamp
+                                            <Box
+                                                sx={{
+                                                    display: "flex",
+                                                    alignItems: "center",
+                                                    gap: 1,
+                                                }}
+                                            >
+                                                <GroupIcon fontSize="small" />
+                                                <Typography variant="subtitle1">
+                                                    {groupId} (
+                                                    {groupedAttendees[groupId].length}
+                                                    )
+                                                </Typography>
+                                            </Box>
+                                        </TableCell>
+                                    </TableRow>
+                                    {groupedAttendees[groupId]
+                                        .sort((a, b) =>
+                                            a.fullName.localeCompare(b.fullName)
+                                        )
+                                        .map((attendee) => (
+                                            <TableRow
+                                                key={attendee.normalisedFullName}
+                                            >
+                                                {renderCell(attendee, "fullName")}
+                                                {renderCell(
+                                                    attendee,
+                                                    "normalisedFullName"
                                                 )}
-                                            </TableCell>
-                                            <TableCell align="right">
-                                                {editingId ===
-                                                attendee.normalisedFullName ? (
-                                                    <Box>
-                                                        <Tooltip title="Save changes">
-                                                            <IconButton
-                                                                color="primary"
-                                                                onClick={() =>
-                                                                    handleSave(
-                                                                        attendee
-                                                                    )
-                                                                }
-                                                                size="small"
-                                                            >
-                                                                <SaveIcon />
-                                                            </IconButton>
-                                                        </Tooltip>
-                                                        <Tooltip title="Cancel editing">
-                                                            <IconButton
-                                                                color="error"
-                                                                onClick={
-                                                                    handleCancel
-                                                                }
-                                                                size="small"
-                                                            >
-                                                                <CancelIcon />
-                                                            </IconButton>
-                                                        </Tooltip>
-                                                    </Box>
-                                                ) : (
-                                                    <Box>
-                                                        <Tooltip title="Edit attendee">
-                                                            <IconButton
-                                                                color="primary"
-                                                                onClick={() =>
-                                                                    handleEdit(
-                                                                        attendee
-                                                                    )
-                                                                }
-                                                                size="small"
-                                                            >
-                                                                <EditIcon />
-                                                            </IconButton>
-                                                        </Tooltip>
-                                                        <Tooltip title="Delete attendee">
-                                                            <IconButton
-                                                                color="error"
-                                                                onClick={() =>
-                                                                    handleDeleteClick(
-                                                                        attendee
-                                                                    )
-                                                                }
-                                                                size="small"
-                                                            >
-                                                                <DeleteIcon />
-                                                            </IconButton>
-                                                        </Tooltip>
-                                                    </Box>
+                                                {renderCell(attendee, "groupingId")}
+                                                {renderCell(
+                                                    attendee,
+                                                    "responseCode"
                                                 )}
-                                            </TableCell>
-                                        </TableRow>
-                                    ))}
-                            </React.Fragment>
-                        ))}
+                                                {renderCell(attendee, "dietary")}
+                                                <TableCell>
+                                                    {formatTimestamp(
+                                                        attendee.submitted_timestamp
+                                                    )}
+                                                </TableCell>
+                                                <TableCell align="right">
+                                                    {editingId ===
+                                                    attendee.normalisedFullName ? (
+                                                        <Box>
+                                                            <Tooltip title="Save changes">
+                                                                <IconButton
+                                                                    color="primary"
+                                                                    onClick={() =>
+                                                                        handleSave(
+                                                                            attendee
+                                                                        )
+                                                                    }
+                                                                    size="small"
+                                                                >
+                                                                    <SaveIcon />
+                                                                </IconButton>
+                                                            </Tooltip>
+                                                            <Tooltip title="Cancel editing">
+                                                                <IconButton
+                                                                    color="error"
+                                                                    onClick={
+                                                                        handleCancel
+                                                                    }
+                                                                    size="small"
+                                                                >
+                                                                    <CancelIcon />
+                                                                </IconButton>
+                                                            </Tooltip>
+                                                        </Box>
+                                                    ) : (
+                                                        <Box>
+                                                            <Tooltip title="Edit attendee">
+                                                                <IconButton
+                                                                    color="primary"
+                                                                    onClick={() =>
+                                                                        handleEdit(
+                                                                            attendee
+                                                                        )
+                                                                    }
+                                                                    size="small"
+                                                                >
+                                                                    <EditIcon />
+                                                                </IconButton>
+                                                            </Tooltip>
+                                                            <Tooltip title="Delete attendee">
+                                                                <IconButton
+                                                                    color="error"
+                                                                    onClick={() =>
+                                                                        handleDeleteClick(
+                                                                            attendee
+                                                                        )
+                                                                    }
+                                                                    size="small"
+                                                                >
+                                                                    <DeleteIcon />
+                                                                </IconButton>
+                                                            </Tooltip>
+                                                        </Box>
+                                                    )}
+                                                </TableCell>
+                                            </TableRow>
+                                        ))}
+                                </React.Fragment>
+                            ))
+                        )}
                     </TableBody>
                 </Table>
             </TableContainer>
