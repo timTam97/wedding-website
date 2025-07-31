@@ -5,8 +5,8 @@
   "type": "module",
   "dependencies": {
     "@auth0/auth0-react": "^2.4.0",
-    "@aws-sdk/client-dynamodb": "^3.848.0",
-    "@aws-sdk/credential-providers": "^3.848.0",
+    "@aws-sdk/client-dynamodb": "^3.857.0",
+    "@aws-sdk/credential-providers": "^3.857.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@mui/icons-material": "^5.18.0",
@@ -18,11 +18,11 @@
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
-    "@eslint/js": "^9.31.0",
+    "@eslint/js": "^9.32.0",
     "@types/react": "^18.3.23",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react-swc": "^3.11.0",
-    "eslint": "^9.31.0",
+    "eslint": "^9.32.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
     "terser": "^5.43.1",
