@@ -22,8 +22,4 @@ export class CloudFrontCertStack extends Stack {
         subjectAlternativeNames: ["*." + this.domainName],
         validation: acm.CertificateValidation.fromDns(),
     });
-
-    hostedZone = new r53.HostedZone(this, "e2domainHostedZone", {
-        zoneName: this.domainName,
-    });
 }

@@ -18,7 +18,6 @@ export default function PublicWebsite(
     rsvpApi: aws_apigatewayv2.HttpApi,
     acmCert: acm.Certificate,
     domainName: string,
-    hostedZone: r53.HostedZone
 ) {
     const publicSiteFrontendBucket = new aws_s3.Bucket(
         stack,
@@ -68,12 +67,6 @@ export default function PublicWebsite(
             certificate: acmCert,
         }
     );
-    const cnameRecord = new r53.ARecord(stack, "PublicWebsiteCnameRecord", {
-        zone: hostedZone,
-        target: r53.RecordTarget.fromAlias(
-            new r53Targets.CloudFrontTarget(distro)
-        ),
-    });
 
     new CfnOutput(stack, "PublicWebsiteDomainName", {
         value: distro.domainName,

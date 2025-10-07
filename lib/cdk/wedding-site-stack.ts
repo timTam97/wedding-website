@@ -25,7 +25,6 @@ export class WeddingSiteStack extends cdk.Stack {
         props: cdk.StackProps,
         acmCert: acm.Certificate,
         domainName: string,
-        hostedZone: r53.HostedZone
     ) {
         super(scope, id, props);
 
@@ -72,14 +71,12 @@ export class WeddingSiteStack extends cdk.Stack {
             rsvpApi.rsvpApi,
             acmCert,
             domainNameParameter.stringValue,
-            hostedZone
         );
         AdminPortal(
             this,
             rsvpApi.rsvpTable,
             acmCert,
             domainNameParameter.stringValue,
-            hostedZone
         );
     }
 }

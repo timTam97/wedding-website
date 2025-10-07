@@ -19,5 +19,4 @@ new WeddingSiteStack(
     },
     CertStack.cert,
     CertStack.domainName,
-    CertStack.hostedZone
 );

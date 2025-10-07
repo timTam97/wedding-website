@@ -20,7 +20,6 @@ export default function AdminPortal(
     rsvpTable: ddb.TableV2,
     acmCert: acm.Certificate,
     domainName: string,
-    hostedZone: r53.HostedZone
 ) {
     const auth0OidcProvider = new aws_iam.OpenIdConnectProvider(
         stack,
@@ -99,11 +98,6 @@ export default function AdminPortal(
             certificate: acmCert,
         }
     );
-    const cnameRecord = new r53.CnameRecord(stack, "AdminPortalCnameRecord", {
-        zone: hostedZone,
-        recordName: "admin",
-        domainName: distro.distributionDomainName,
-    });
 
     new CfnOutput(stack, "AdminPortalDomainName", {
         value: distro.domainName,
